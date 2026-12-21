@@ -37,14 +37,22 @@ tests/golden/CBACT04C/
       TCATBALF.dat
       XREFFILE.dat
       ...
-    params.json        # PARM / run date / any JCL parameters
-    expected/          # outputs captured from the COBOL run, named by DD name
+    params.json        # {"parm": "2022071800", "run_datetime": "2022/07/18 01:02:03"}
+    expected/          # captured from the COBOL run: every OUTPUT / I-O / EXTEND DD
       TRANSACT.dat
       ACCTFILE.dat
-    meta.json          # cobol program, compile flags, record layouts used, capture timestamp
+      _SYSOUT.txt      # DISPLAY output (stdout), byte for byte
+    meta.json          # return code, PARM, run date, DDs + OPEN modes, stubs/driver/compile flags, stderr
 ```
 
-Comparison rules (`tests/test_golden.py`):
+Determinism: capture pins the clock (`COB_CURRENT_DATE` = `run_datetime`, hundredths 00, `TZ=UTC`),
+so two captures of the same case are byte-identical. Every DD gets `DD_<NAME>=<work>/<NAME>.dat`.
+
+Migrated entry point: `main(dd_paths, params) -> int`, where `dd_paths` maps every DD to `<work>/<DD>.dat`
+and `params` carries `parm` and `run_datetime`. Pass = same return code, same stdout, same bytes in
+every expected file, and inputs the COBOL leaves alone left untouched.
+
+Comparison rules (`tests/test_golden.py`), target (today: byte comparison with first-difference report):
 - Record-by-record, parsed with copybook layouts (not raw bytes)
 - Numeric fields compared as `Decimal`
 - A diff report names the field and record number for every mismatch

@@ -20,7 +20,10 @@ description: Migrate one batch COBOL program to idiomatic Python that passes its
    - One function per meaningful paragraph group, not one per paragraph
    - File I/O goes through `legacylift.files` (sequential / indexed readers and writers)
    - All arithmetic uses `legacylift.decimal_compat` (it matches COBOL `ROUNDED` and truncation behavior)
-   - A `main(dd_paths: dict[str, Path], params: dict) -> int` entry point that returns the COBOL return code
+   - A `main(dd_paths: dict[str, Path], params: dict) -> int` entry point that returns the COBOL return code:
+     - `dd_paths` has every DD the program SELECTs (inputs and outputs) → `<DD>.dat`; write outputs to those paths
+     - `params["parm"]` is the JCL PARM text; `params["run_datetime"]` (`YYYY/MM/DD HH:MM:SS`, UTC, hundredths 00) is the clock `FUNCTION CURRENT-DATE` saw
+     - Print exactly what the COBOL DISPLAYs: stdout is compared byte for byte with `expected/_SYSOUT.txt`
 4. Run `pytest tests/test_golden.py -k <PROGRAM> -x`.
 5. On failure, read the diff report, fix **one** cause, and re-run. Log each fix in `<program>_NOTES.md` under "Fixes".
 6. Stop when every case passes, or after 8 fix cycles. In that case, write up the remaining mismatches.

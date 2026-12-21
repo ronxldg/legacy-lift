@@ -18,7 +18,7 @@ legacy-lift handles migration the way a careful engineer would:
 2. **Pin down current behavior** with characterization (golden-master) tests. The original COBOL runs under GnuCOBOL on real input data, and every output record is captured.
 3. **Migrate** one program at a time to Python, re-running those tests after each change.
 
-A **hook blocks the agent from writing migrated code** until characterization tests exist for that program, so the agent can't skip step 2.
+The agent **can't write migrated code until characterization tests exist** for that program, so it can't skip step 2. Two layers enforce it: a `PreToolUse` hook on the file tools (with a reason the agent can act on), and an OS-level sandbox that makes the same paths read-only to Bash. The same layers keep the COBOL source and the captured goldens read-only.
 
 ## Results
 
@@ -35,6 +35,7 @@ A **hook blocks the agent from writing migrated code** until characterization te
 | Sonnet, no Skills | | | | |
 | Sonnet + Skills + hook | | | | |
 | Opus + Skills + hook | | | | |
+| Sonnet mapping → Sonnet migration (control) | | | | |
 | Haiku mapping → Sonnet migration | | | | |
 
 ## Demo
