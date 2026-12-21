@@ -1,0 +1,4 @@
+model: claude-opus-5-5
+use_skills: true
+use_hook: true
+max_turns: 80

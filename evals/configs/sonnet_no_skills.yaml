@@ -1,0 +1,5 @@
+model: claude-sonnet-5-5
+use_skills: false
+use_hook: false
+max_turns: 80
+no_skill_prompt: "Translate the COBOL program {program} in third_party/carddemo/app/ to Python at migrated/{program}.py. Tests are in tests/golden/{program}/."

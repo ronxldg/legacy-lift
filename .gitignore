@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+build/
+third_party/carddemo/
+evals/results/runs.jsonl
+evals/results/hook_blocks.jsonl
+.DS_Store
