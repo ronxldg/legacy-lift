@@ -1,92 +1,193 @@
 # Architecture
 
-_Skeleton: fill each section as you build. Write it for a customer's engineering lead who has to decide whether to trust this approach._
+Written for an engineering lead deciding whether to trust this approach on their own COBOL. It covers how
+the pipeline works, why it is built this way, what happened when we ran it, and what it doesn't prove.
 
 ## 1. Problem
 
-Shops with COBOL estates want to move off the mainframe without changing business behavior. The hard part isn't translating syntax. It's **proving the new code does exactly what the old code did**, including edge cases nobody documented.
+Companies with COBOL systems want to leave the mainframe without changing how the business runs.
+Translating the syntax is the easy part. The hard part is **proving that the new code does what the old
+code did**, including the edge cases nobody wrote down.
 
 ## 2. Approach
 
-Three stages, each packaged as an Agent Skill:
-
 | Stage | Skill | Input | Output |
 |---|---|---|---|
-| Map | `map-codebase` | `third_party/carddemo/app/` | `artifacts/map/graph.json`, `graph.mmd` |
-| Characterize | `write-characterization-tests` | One program + its input files | `tests/golden/<PROGRAM>/` |
-| Migrate | `migrate-module` | Program + map + golden tests | `migrated/<program>.py` |
+| Map | `map-codebase` | `third_party/carddemo/app/` | `artifacts/map/graph.json`, `graph.mmd`, `SUMMARY.md` |
+| Characterize | `write-characterization-tests` | One program and its input files | `tests/golden/<PROGRAM>/` |
+| Migrate | `migrate-module` | Program, map and golden cases | `migrated/<program>.py`, notes |
 
-The orchestrator (`src/legacylift/agent.py`) runs one Agent SDK session per stage, so each stage starts with a clean context.
+`src/legacylift/agent.py` runs one Agent SDK session per stage, so each starts with a clean context. Each
+session has a turn limit and a cost limit ($5 by default), and its turns, cost and time are logged.
+
+The agent has run the map and migrate stages for real. We built the golden cases ourselves, with Claude
+Code, using the same `cobol_runner` commands the `characterize` Skill describes. That stage has not had a
+full agent run.
+
+### Running the COBOL off the mainframe
+
+The golden cases are only as good as the COBOL run behind them. `cobol_runner.py` handles what the
+mainframe normally provides:
+
+| Mainframe feature | What we do |
+|---|---|
+| JCL `PARM` | Generate a small driver program that passes it in |
+| Indexed (VSAM) files | Generate a load/unload program from the COBOL's own file definitions. Cases stay flat files |
+| Signs stored in the last digit | Compile with `-fsign=EBCDIC`. GnuCOBOL's default misreads them with no error |
+| System clock | Pin the date, time and time zone, so repeat captures are byte-identical |
+| `CEE3ABD` (abend) | A stub that reports the abend code and exits with return code 16 |
 
 ## 3. Key design decisions
 
-_For each one, give the decision, the alternative you rejected, and why._
+1. **The original program is the specification.** We run the COBOL and record what it does. The
+   alternative was unit tests written from reading the code, but those would encode our understanding of
+   it, mistakes included.
 
-1. **Tests before translation, enforced by a hook rather than the prompt.** A prompt instruction can be ignored, but a `PreToolUse` hook that denies `Write`/`Edit` to `migrated/` can't be.
-2. **Golden master instead of hand-written unit tests.** The COBOL is the spec. We run it and capture what it does, rather than guessing what it should do.
-3. **Decimal handling lives in a shared helper, not in each prompt.** `COMP-3` and `ROUNDED` semantics go into `legacylift/decimal_compat.py`, which the migrated code imports.
-4. **One program per session.** _Why: context size, cost, easier failure analysis._
-5. **Model routing.** _Fill in after the evals, e.g. "Haiku for mapping was N% as accurate at a tenth of the cost."_
+2. **Bugs are preserved, then reported.** The migrated code reproduces the original's bugs, and
+   [FINDINGS.md](FINDINGS.md) lists them. If the agent fixed them quietly, nobody could tell a fix from a
+   migration error. Changing behavior should be a separate decision by whoever owns the business rule.
 
-## 4. Golden test format (shared contract)
+3. **Rules are enforced outside the prompt.** The agent can ignore an instruction. Two layers don't rely
+   on it: a `PreToolUse` hook on the file tools, which explains each refusal, and an OS-level sandbox on
+   Bash. We started with the hook alone. The sandbox proved necessary, because the agent wrote most of its
+   code through Bash, where that hook never runs.
+
+   | | COBOL source | Golden outputs | Migrated code |
+   |---|---|---|---|
+   | Hook on file tools | Always blocked | Always blocked | Blocked until the program has golden cases |
+   | Sandbox, map stage | Blocked | Blocked | Blocked |
+   | Sandbox, characterize stage | Blocked | Writable, because capture writes them | Blocked |
+   | Sandbox, migrate stage | Blocked | Blocked | Blocked if the program has no golden cases |
+
+4. **COBOL arithmetic lives in one shared library.** `decimal_compat.py` handles truncation, rounding,
+   overflow and the sign of zero, and `copybook.py` handles record layouts. The alternative was letting
+   each session work out these rules again. The cost is that one library bug can affect every program,
+   and we hit one (section 6).
+
+5. **One program per session.** Context stays small, cost is known per program, and a failure points at
+   one program. The cost is that sessions share only what is in the repo.
+
+6. **Compare bytes, not values.** This catches wrong padding, signs and record order, which comparing
+   parsed numbers would hide. The cost is that harmless differences also fail, and someone has to decide
+   whether they matter.
+
+7. **Which model for which stage: not decided.** Both migrations and the map used Claude Sonnet 5.5. The
+   harness can compare cheaper mapping and a larger migration model, but those runs haven't happened.
+
+## 4. Golden test format
 
 ```
 tests/golden/CBACT04C/
-  case_001/
-    inputs/            # ASCII-converted input files, named by DD name
+  case_002/
+    inputs/            # flat fixed-length records, one file per DD name, no newlines
       TCATBALF.dat
       XREFFILE.dat
       ...
     params.json        # {"parm": "2022071800", "run_datetime": "2022/07/18 01:02:03"}
-    expected/          # captured from the COBOL run: every OUTPUT / I-O / EXTEND DD
+    expected/          # captured from the COBOL: every file it opened for output or update
       TRANSACT.dat
       ACCTFILE.dat
-      _SYSOUT.txt      # DISPLAY output (stdout), byte for byte
-    meta.json          # return code, PARM, run date, DDs + OPEN modes, stubs/driver/compile flags, stderr
+      _SYSOUT.txt      # console output, byte for byte
+    meta.json          # return code, PARM, clock, files and how they were opened, compiler flags, stderr
+    README.md          # what the case covers
 ```
 
-Determinism: capture pins the clock (`COB_CURRENT_DATE` = `run_datetime`, hundredths 00, `TZ=UTC`),
-so two captures of the same case are byte-identical. Every DD gets `DD_<NAME>=<work>/<NAME>.dat`.
+Each migrated program exposes `main(dd_paths, params) -> int`. `dd_paths` maps every DD name to
+`<work>/<DD>.dat`, and `params` carries `parm` and `run_datetime`.
 
-Migrated entry point: `main(dd_paths, params) -> int`, where `dd_paths` maps every DD to `<work>/<DD>.dat`
-and `params` carries `parm` and `run_datetime`. Pass = same return code, same stdout, same bytes in
-every expected file, and inputs the COBOL leaves alone left untouched.
+A case passes when all of these hold:
 
-Comparison rules (`tests/test_golden.py`), target (today: byte comparison with first-difference report):
-- Record-by-record, parsed with copybook layouts (not raw bytes)
-- Numeric fields compared as `Decimal`
-- A diff report names the field and record number for every mismatch
+- the return code matches
+- the console output matches byte for byte
+- every expected file matches byte for byte
+- input files the COBOL left alone are unchanged
+
+A failure reports the first differing byte with the text around it. Naming the record and field would be
+more useful, and isn't built yet.
 
 ## 5. Eval design
 
-Each run of `evals/run.py` records:
+`evals/run.py` runs one configuration several times (3 by default) and reports the mean and range.
 
 | Metric | Definition |
 |---|---|
-| `pass_rate` | Golden records matched / total |
-| `turns` | Agent turns to finish |
-| `cost_usd` | From the SDK's usage reporting |
-| `wall_s` | End-to-end time |
-| `hook_blocks` | How many times the hook denied a write |
-| `human_fixes` | Lines changed by hand after the agent finished (aim for 0) |
+| `pass_rate` | Golden cases passed / all cases. Skipped cases and errors count as failures |
+| `turns` | Agent turns in the migrate stage |
+| `cost_usd` | Reported by the SDK, including the map stage if the configuration runs it |
+| `wall_s` | Time for the agent stages |
+| `hook_blocks` | Writes the hook refused. Sandbox refusals are not counted |
 
-Configs live in `evals/configs/*.yaml`. Each config runs 3 times; report the mean and the spread.
+Before each repeat, the program's migrated files are deleted. The tests and COBOL source are fingerprinted
+before and after, and a run that changed them is not scored.
+
+**No configuration has been run yet.** Four limits to settle first or report with the results:
+
+- **The agent sees every case it is scored on.** It can keep fixing until they all pass, so pass rates may
+  bunch near 100% and hide real differences. Scoring on held-back cases, as we did by hand in section 6,
+  would say more.
+- **Answers are in the repo.** `FINDINGS.md` and the case READMEs describe the traps, and the other
+  program's finished code is there to copy from.
+- **The no-Skills baseline changes two things at once.** It turns off the Skills and the tests-first gate.
+  The gate can't trigger for a program that already has golden cases, so the difference should come from
+  the Skills and the prompt.
+- **Three repeats show rough spread, not significance.**
 
 ## 6. Results and failure analysis
 
-_Copy the tables from evals/results. Then list each failure category, an example, and the fix._
+One run per program, Claude Sonnet 5.5. "Unseen" cases were captured after the first attempt.
+
+| Program | First attempt, visible | First attempt, unseen | After one fix run | Cost |
+|---|---|---|---|---|
+| CBACT04C | 3 of 3 | 7 of 8 | 11 of 11 | $0.35 + $0.08 |
+| CBTRN02C | 3 of 3 | 6 of 8 | 11 of 11 | $0.35 + $0.10 |
+
+The README explains how far these numbers can be trusted.
+
+### Every mismatch we saw
+
+| Cause | Example | Found by | Fix |
+|---|---|---|---|
+| Uninitialized memory (3) | Unused bytes are nulls in the COBOL output; the agent wrote spaces | Visible cases in both programs, then unseen CBTRN02C `case_007` | By the agent |
+| Inconsistent error text (1) | One of CBACT04C's file-open errors also prints the status code; the agent treated them all alike | Reading the code, then `case_005` | By the agent |
+| Bug in our library (1) | The number decoder turned −0.00 into +0.00 | Unseen CBTRN02C `case_005` | By us, with a test |
+
+None of them was in the interest formula, the validation rules or the overflow handling. They were in
+details that are easy to skip when reading the code, which is where a byte comparison helps most.
+
+The codebase map had 7 errors in its first run, all from parsing: quoted `COPY` and `CALL` names, and an
+`OPEN` listing several files. A separate parser caught them.
+
+### Known gaps in the guardrails
+
+- **The agent can edit our library.** `src/legacylift/` is writable during migration, and the migrated code
+  and test runner both import it. After each migration run we compared file hashes and found no such edits,
+  but nothing prevents them, and the eval fingerprint doesn't cover that folder.
+- **The Bash gate looks at one program.** While migrating a program that has golden cases, Bash could also
+  write code for a different program that has none. The hook does block that.
+- **The hook has no automated tests in the repo.** We checked its rules by hand, and
+  `scripts/check_sandbox.py` checks the sandbox with a live agent.
 
 ## 7. What production would need
 
-- CICS screen programs: separate the presentation layer (BMS maps → API + UI) from business logic, and characterize them with recorded 3270 sessions
-- Real VSAM/DB2 data: run characterization against masked production extracts
-- Human review gates: a PR per program, with the diff report attached
-- Scale: run programs in parallel, ordered by the call graph from the map stage
+- **A check against the real mainframe.** Our reference is GnuCOBOL. Compare a sample of cases with real
+  mainframe output, especially uninitialized bytes, before relying on them.
+- **Real data.** Use masked production extracts, including EBCDIC and packed-decimal files. The parser
+  handles packed fields, but neither migrated program uses them.
+- **Online programs.** 25 of the 44 programs in CardDemo use CICS screens. Separate the screens from the
+  business logic, and capture behavior from recorded sessions.
+- **Databases.** CardDemo's optional modules use DB2 and IMS, which this pipeline doesn't run.
+- **Volume.** Migrated programs hold indexed files in memory and rewrite the whole file on each update.
+  Production needs a database or a real keyed store.
+- **Review.** One pull request per program, with the golden results, the agent's notes and the list of
+  preserved bugs, signed off by someone who knows the business rules.
+- **Scale.** Use the map to order programs by dependency, and run independent ones in parallel.
 
-## 8. Customer discovery questions this answers
+## 8. Questions to ask a customer first
 
-_The same questions you'd ask on a discovery call:_
-- How many programs and lines of code? How much is batch vs. online?
-- Do you have representative input data? Can it be masked?
-- What's the acceptance bar: byte-for-byte output, or business-equivalent?
+- How many programs are there, and how many are batch rather than online?
+- Can we get representative input data, and does it exercise the logic? CardDemo's sample file has a zero
+  balance in every category, so it never tests the interest calculation.
+- What counts as a match: identical bytes, or the same business result?
+- When we find a bug in the original, who decides whether to keep it?
+- Which outputs feed other systems that may depend on odd formatting?
 - Who signs off on each migrated program?
