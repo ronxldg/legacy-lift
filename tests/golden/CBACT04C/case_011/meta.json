@@ -1,0 +1,79 @@
+{
+  "program": "CBACT04C",
+  "returncode": 16,
+  "parm": "2022071800",
+  "run_datetime": "2022/07/18 01:02:03",
+  "dds": {
+    "TCATBALF": {
+      "select": "TCATBAL-FILE",
+      "org": "INDEXED",
+      "modes": [
+        "INPUT"
+      ],
+      "record": "FD-TRAN-CAT-BAL-RECORD",
+      "record_length": 50
+    },
+    "XREFFILE": {
+      "select": "XREF-FILE",
+      "org": "INDEXED",
+      "modes": [
+        "INPUT"
+      ],
+      "record": "FD-XREFFILE-REC",
+      "record_length": 50
+    },
+    "ACCTFILE": {
+      "select": "ACCOUNT-FILE",
+      "org": "INDEXED",
+      "modes": [
+        "I-O"
+      ],
+      "record": "FD-ACCTFILE-REC",
+      "record_length": 300
+    },
+    "DISCGRP": {
+      "select": "DISCGRP-FILE",
+      "org": "INDEXED",
+      "modes": [
+        "INPUT"
+      ],
+      "record": "FD-DISCGRP-REC",
+      "record_length": 50
+    },
+    "TRANSACT": {
+      "select": "TRANSACT-FILE",
+      "org": "SEQUENTIAL",
+      "modes": [
+        "OUTPUT"
+      ],
+      "record": "FD-TRANFILE-REC",
+      "record_length": 350
+    }
+  },
+  "outputs_written": [
+    "ACCTFILE"
+  ],
+  "stderr": "CEE3ABD STUB: ABEND U0999\n",
+  "build": {
+    "source": "app/cbl/CBACT04C.cbl",
+    "parm_driver": true,
+    "stubs": [
+      "CEE3ABD"
+    ],
+    "linked_programs": [],
+    "normalised_copybooks": [
+      "CSLKPCDY.cpy",
+      "CUSTREC.cpy"
+    ],
+    "cobc_flags": [
+      "-x",
+      "-std=ibm",
+      "-fsign=EBCDIC",
+      "-fstatic-call"
+    ],
+    "cobc_version": [
+      "cobc (GnuCOBOL) 3.2.0"
+    ]
+  },
+  "captured_at": "2026-12-24T05:16:40.972326+00:00"
+}

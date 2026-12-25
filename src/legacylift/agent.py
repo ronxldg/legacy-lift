@@ -42,6 +42,7 @@ def load_dotenv(path: Path = REPO_ROOT / ".env") -> None:
 load_dotenv()
 
 DEFAULT_MODEL = "claude-sonnet-5-5"
+DEFAULT_BUDGET_USD = 5.0  # per run; the SDK stops the session once spend passes it
 RUNS_LOG = REPO_ROOT / "evals" / "results" / "runs.jsonl"
 BASE_TOOLS = ["Read", "Write", "Edit", "Glob", "Grep", "Bash"]
 
@@ -64,7 +65,8 @@ class RunRecord:
 
 
 def build_options(stage: str, program: str | None, model: str, max_turns: int,
-                  use_hook: bool = True, use_skills: bool = True) -> ClaudeAgentOptions:
+                  use_hook: bool = True, use_skills: bool = True,
+                  max_budget_usd: float | None = DEFAULT_BUDGET_USD) -> ClaudeAgentOptions:
     hook = HookMatcher(
         matcher=FILE_TOOLS,
         hooks=[make_file_hook(gate_migrated=use_hook)],
@@ -78,6 +80,7 @@ def build_options(stage: str, program: str | None, model: str, max_turns: int,
         allowed_tools=BASE_TOOLS,
         permission_mode="acceptEdits",
         max_turns=max_turns,
+        max_budget_usd=max_budget_usd,
         hooks={"PreToolUse": [hook]},
         sandbox=sandbox_for_stage(stage, program, gate_migrated=use_hook),
     )
@@ -96,10 +99,11 @@ def _count_blocks(session_id: str | None) -> int:
 
 
 async def run_stage(stage: str, prompt: str, program: str | None, model: str, max_turns: int,
-                    use_hook: bool = True, use_skills: bool = True) -> RunRecord:
+                    use_hook: bool = True, use_skills: bool = True,
+                    max_budget_usd: float | None = DEFAULT_BUDGET_USD) -> RunRecord:
     rec = RunRecord(stage=stage, program=program, model=model, use_hook=use_hook, use_skills=use_skills)
     start = time.monotonic()
-    options = build_options(stage, program, model, max_turns, use_hook, use_skills)
+    options = build_options(stage, program, model, max_turns, use_hook, use_skills, max_budget_usd)
     async with ClaudeSDKClient(options=options) as client:
         await client.query(prompt)
         async for msg in client.receive_response():
@@ -129,23 +133,29 @@ MAP_PROMPT = "Use the map-codebase skill on third_party/carddemo/app/."
 
 
 @app.command("map")
-def map_cmd(model: str = DEFAULT_MODEL, max_turns: int = 40) -> None:
+def map_cmd(model: str = DEFAULT_MODEL, max_turns: int = 40,
+            max_budget_usd: float = DEFAULT_BUDGET_USD) -> None:
     """Map the CardDemo codebase."""
-    print(asyncio.run(run_stage("map", MAP_PROMPT, None, model, max_turns)))
+    print(asyncio.run(run_stage("map", MAP_PROMPT, None, model, max_turns,
+                                max_budget_usd=max_budget_usd)))
 
 
 @app.command()
-def characterize(program: str, model: str = DEFAULT_MODEL, max_turns: int = 60) -> None:
+def characterize(program: str, model: str = DEFAULT_MODEL, max_turns: int = 60,
+                 max_budget_usd: float = DEFAULT_BUDGET_USD) -> None:
     """Capture golden-master tests for one batch program."""
     prompt = f"Use the write-characterization-tests skill for {program.upper()}."
-    print(asyncio.run(run_stage("characterize", prompt, program.upper(), model, max_turns)))
+    print(asyncio.run(run_stage("characterize", prompt, program.upper(), model, max_turns,
+                                max_budget_usd=max_budget_usd)))
 
 
 @app.command()
-def migrate(program: str, model: str = DEFAULT_MODEL, max_turns: int = 80, hook: bool = True) -> None:
+def migrate(program: str, model: str = DEFAULT_MODEL, max_turns: int = 80, hook: bool = True,
+            max_budget_usd: float = DEFAULT_BUDGET_USD) -> None:
     """Migrate one program to Python."""
     prompt = f"Use the migrate-module skill for {program.upper()}."
-    print(asyncio.run(run_stage("migrate", prompt, program.upper(), model, max_turns, hook)))
+    print(asyncio.run(run_stage("migrate", prompt, program.upper(), model, max_turns, hook,
+                                max_budget_usd=max_budget_usd)))
 
 
 if __name__ == "__main__":
