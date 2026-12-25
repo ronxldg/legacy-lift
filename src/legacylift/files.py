@@ -2,13 +2,14 @@
 
 Golden cases store every file as fixed-length records with no newlines. INDEXED (VSAM KSDS)
 files are in primary-key order. Methods return COBOL file-status codes where a program would
-test them: "00" ok, "10" end of file, "23" key not found, "35" no file.
+test them: "00" ok, "10" end of file, "22" duplicate key, "23" key not found, "35" no file.
 
 Keys are (start, end) byte ranges in the record, 0-based and end-exclusive.
 """
 
 from __future__ import annotations
 
+from bisect import insort
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -50,15 +51,21 @@ class SequentialWriter:
 
 
 class IndexedFile:
-    """Keyed file held in memory. rewrite() saves at once, so updates survive a later abend."""
+    """Keyed file held in memory. write() and rewrite() save at once, so updates survive a later abend.
 
-    def __init__(self, path: Path, record_length: int, key: Key, alternate_key: Key | None = None) -> None:
+    Opens an existing file (INPUT or I-O); ``create=True`` is OPEN OUTPUT: starts empty, on disk too.
+    """
+
+    def __init__(self, path: Path, record_length: int, key: Key, alternate_key: Key | None = None,
+                 create: bool = False) -> None:
         self.path, self.record_length = Path(path), record_length
         self.key, self.alternate_key = key, alternate_key
         self._records: dict[bytes, bytes] = {}
         self._order: list[bytes] = []
         self._pos = 0
         self.status = "00"
+        if create:
+            self.path.write_bytes(b"")
         if not self.path.exists():
             self.status = "35"
             return
@@ -91,12 +98,28 @@ class IndexedFile:
                 return "00", self._records[k]
         return "23", None
 
+    def write(self, record: bytes) -> str:
+        """Add a record; "22" if its key already exists."""
+        k = self._key_of(record)
+        if k in self._records:
+            return "22"
+        insort(self._order, k)
+        self._save(k, record)
+        return "00"
+
     def rewrite(self, record: bytes) -> str:
-        if len(record) != self.record_length:
-            raise ValueError(f"record is {len(record)} bytes, expected {self.record_length}")
-        k = bytes(record[slice(*self.key)])
+        """Replace the record with the same key; "23" if there is none."""
+        k = self._key_of(record)
         if k not in self._records:
             return "23"
-        self._records[k] = bytes(record)
-        write_records(self.path, (self._records[x] for x in self._order), self.record_length)
+        self._save(k, record)
         return "00"
+
+    def _key_of(self, record: bytes) -> bytes:
+        if len(record) != self.record_length:
+            raise ValueError(f"record is {len(record)} bytes, expected {self.record_length}")
+        return bytes(record[slice(*self.key)])
+
+    def _save(self, key: bytes, record: bytes) -> None:
+        self._records[key] = bytes(record)
+        write_records(self.path, (self._records[x] for x in self._order), self.record_length)

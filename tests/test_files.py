@@ -21,6 +21,15 @@ def test_indexed_reads_and_rewrite(tmp_path: Path) -> None:
     assert f.rewrite(b"99aZ") == "23"
 
 
+def test_indexed_create_and_write(tmp_path: Path) -> None:
+    p = tmp_path / "F.dat"
+    p.write_bytes(b"old!")
+    f = IndexedFile(p, 4, key=(0, 2), create=True)
+    assert p.read_bytes() == b""  # OPEN OUTPUT empties the file even if nothing is written
+    assert [f.write(b"02b1"), f.write(b"01a1"), f.write(b"02zz")] == ["00", "00", "22"]
+    assert p.read_bytes() == b"01a102b1"
+
+
 def test_missing_and_malformed_files(tmp_path: Path) -> None:
     f = IndexedFile(tmp_path / "none.dat", 4, key=(0, 2))
     assert (f.status, f.read_next(), f.read(b"01")) == ("35", ("10", None), ("23", None))

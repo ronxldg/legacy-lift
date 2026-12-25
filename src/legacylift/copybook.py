@@ -221,7 +221,7 @@ def decode_zoned(raw: bytes, dec_digits: int, signed: bool) -> Decimal:
     if not digits.isdigit():
         raise ValueError(f"non-numeric zoned field {s!r}")
     v = Decimal(digits).scaleb(-dec_digits)
-    return -v if (negative and signed) else v
+    return v.copy_negate() if (negative and signed) else v  # unary minus would lose -0
 
 
 def encode_zoned(value: Decimal, int_digits: int, dec_digits: int, signed: bool) -> bytes:
@@ -240,7 +240,7 @@ def decode_comp3(raw: bytes, dec_digits: int) -> Decimal:
     nibbles = "".join(f"{b:02x}" for b in raw)
     digits, sign = nibbles[:-1], nibbles[-1]
     v = Decimal(int(digits)).scaleb(-dec_digits)
-    return -v if sign in "bd" else v
+    return v.copy_negate() if sign in "bd" else v
 
 
 def parse_record(raw: bytes, layout: list[Field]) -> dict:
