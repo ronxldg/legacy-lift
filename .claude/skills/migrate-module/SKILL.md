@@ -30,5 +30,6 @@ description: Migrate one batch COBOL program to idiomatic Python that passes its
 
 ## Rules
 - Never change files under `tests/golden/` to make a test pass.
+- `src/legacylift/` is read-only. If you think it has a bug, describe it in `<program>_NOTES.md`.
 - Never use `float`.
 - Prefer clear Python over line-by-line transliteration, as long as the tests pass.

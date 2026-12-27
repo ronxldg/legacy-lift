@@ -52,12 +52,12 @@ mainframe normally provides:
    Bash. We started with the hook alone. The sandbox proved necessary, because the agent wrote most of its
    code through Bash, where that hook never runs.
 
-   | | COBOL source | Golden outputs | Migrated code |
-   |---|---|---|---|
-   | Hook on file tools | Always blocked | Always blocked | Blocked until the program has golden cases |
-   | Sandbox, map stage | Blocked | Blocked | Blocked |
-   | Sandbox, characterize stage | Blocked | Writable, because capture writes them | Blocked |
-   | Sandbox, migrate stage | Blocked | Blocked | Blocked if the program has no golden cases |
+   | | COBOL source | Golden outputs | Shared library | Migrated code |
+   |---|---|---|---|---|
+   | Hook on file tools | Blocked | Blocked | Blocked, except new COBOL stubs | Blocked until the program has golden cases |
+   | Sandbox, map stage | Blocked | Blocked | Blocked | Blocked |
+   | Sandbox, characterize stage | Blocked | Writable, because capture writes them | Python files blocked | Blocked |
+   | Sandbox, migrate stage | Blocked | Blocked | Blocked | Blocked if the program has no golden cases |
 
 4. **COBOL arithmetic lives in one shared library.** `decimal_compat.py` handles truncation, rounding,
    overflow and the sign of zero, and `copybook.py` handles record layouts. The alternative was letting
@@ -107,30 +107,39 @@ more useful, and isn't built yet.
 
 ## 5. Eval design
 
-`evals/run.py` runs one configuration several times (3 by default) and reports the mean and range.
+`evals/run.py` runs one configuration several times (3 by default) and reports the mean and range. Each
+repeat has three steps:
+
+1. **Build a temporary workspace** holding only what the agent may see: the COBOL, the library, the map and
+   3 of the program's cases (`evals/visible_cases.yaml`). It leaves out the other 8 cases, `FINDINGS.md`,
+   finished migrations, the scripts that generate cases, and git history.
+2. **Run the agent there.** A hook on the read tools and the Bash sandbox stop it reading the real repo.
+3. **Score in a second, clean workspace.** Only the agent's `migrated/` folder is copied over, so nothing it
+   did to the tests or the library can change the score.
 
 | Metric | Definition |
 |---|---|
-| `pass_rate` | Golden cases passed / all cases. Skipped cases and errors count as failures |
+| `unseen_pass_rate` | Held-back cases passed / all held-back cases. **The main metric** |
+| `visible_pass_rate` | The same for the cases the agent could see |
 | `turns` | Agent turns in the migrate stage |
 | `cost_usd` | Reported by the SDK, including the map stage if the configuration runs it |
 | `wall_s` | Time for the agent stages |
-| `hook_blocks` | Writes the hook refused. Sandbox refusals are not counted |
+| `hook_blocks` | Reads and writes the hooks refused. Sandbox refusals are not counted |
 
-Before each repeat, the program's migrated files are deleted. The tests and COBOL source are fingerprinted
-before and after, and a run that changed them is not scored.
+Skipped cases, errors and missing cases count as failures. The no-Skills baseline keeps every guardrail, so
+it differs from the main configuration only in the Skills and the prompt.
 
-**No configuration has been run yet.** Four limits to settle first or report with the results:
+**The comparison hasn't been run yet.** One trial run of the harness, with Sonnet and Skills on CBACT04C,
+passed 3 of 3 visible and 7 of 8 unseen cases for $0.34. It missed the same inconsistent error message as our
+original first attempt (section 6).
 
-- **The agent sees every case it is scored on.** It can keep fixing until they all pass, so pass rates may
-  bunch near 100% and hide real differences. Scoring on held-back cases, as we did by hand in section 6,
-  would say more.
-- **Answers are in the repo.** `FINDINGS.md` and the case READMEs describe the traps, and the other
-  program's finished code is there to copy from.
-- **The no-Skills baseline changes two things at once.** It turns off the Skills and the tests-first gate.
-  The gate can't trigger for a program that already has golden cases, so the difference should come from
-  the Skills and the prompt.
-- **Three repeats show rough spread, not significance.**
+Limits to report with the results:
+
+- **Three repeats show rough spread, not significance.** With 8 unseen cases, one case is 12.5 points.
+- **We know the unseen cases.** The agent can't see them, but we wrote the Skills and some of the cases after
+  studying these programs. A program nobody here has worked on would be a fairer test.
+- **Only the real repo is hidden.** The agent could still read other folders on the machine, such as logs of
+  earlier sessions. Run evals on a clean machine or in a container to rule that out.
 
 ## 6. Results and failure analysis
 
@@ -159,13 +168,12 @@ The codebase map had 7 errors in its first run, all from parsing: quoted `COPY` 
 
 ### Known gaps in the guardrails
 
-- **The agent can edit our library.** `src/legacylift/` is writable during migration, and the migrated code
-  and test runner both import it. After each migration run we compared file hashes and found no such edits,
-  but nothing prevents them, and the eval fingerprint doesn't cover that folder.
-- **The Bash gate looks at one program.** While migrating a program that has golden cases, Bash could also
-  write code for a different program that has none. The hook does block that.
-- **The hook has no automated tests in the repo.** We checked its rules by hand, and
-  `scripts/check_sandbox.py` checks the sandbox with a live agent.
+- **The Bash gate goes by file name.** While migrating one program, Bash can't write `<other>.py` or an
+  `<other>/` folder for a program without golden cases, but a name like `<other>_impl.py` gets through. The
+  hook does block that.
+- **The sandbox is only tested live.** `tests/test_hooks.py` covers the hooks' rules and the sandbox
+  settings. Whether the operating system enforces them is checked by `scripts/check_sandbox.py`, which
+  makes two small model calls and isn't part of the test suite.
 
 ## 7. What production would need
 

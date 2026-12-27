@@ -19,7 +19,16 @@ from pathlib import Path
 import typer
 from claude_agent_sdk import ClaudeAgentOptions, ClaudeSDKClient, HookMatcher, ResultMessage
 
-from legacylift.hooks import BLOCK_LOG, FILE_TOOLS, REPO_ROOT, make_file_hook, sandbox_for_stage
+from legacylift.hooks import (
+    BLOCK_LOG,
+    FILE_TOOLS,
+    READ_TOOLS,
+    REPO_ROOT,
+    enforce_hidden_root,
+    hidden_root,
+    make_file_hook,
+    sandbox_for_stage,
+)
 
 app = typer.Typer(help="legacy-lift: COBOL → Python migration agent")
 
@@ -72,6 +81,9 @@ def build_options(stage: str, program: str | None, model: str, max_turns: int,
         hooks=[make_file_hook(gate_migrated=use_hook)],
         on_failure="block",  # if the hook itself errors, deny rather than allow
     )
+    pre_tool_use = [hook]
+    if hidden_root():
+        pre_tool_use.append(HookMatcher(matcher=READ_TOOLS, hooks=[enforce_hidden_root], on_failure="block"))
     return ClaudeAgentOptions(
         model=model,
         cwd=str(REPO_ROOT),
@@ -81,7 +93,7 @@ def build_options(stage: str, program: str | None, model: str, max_turns: int,
         permission_mode="acceptEdits",
         max_turns=max_turns,
         max_budget_usd=max_budget_usd,
-        hooks={"PreToolUse": [hook]},
+        hooks={"PreToolUse": pre_tool_use},
         sandbox=sandbox_for_stage(stage, program, gate_migrated=use_hook),
     )
 
@@ -156,6 +168,16 @@ def migrate(program: str, model: str = DEFAULT_MODEL, max_turns: int = 80, hook:
     prompt = f"Use the migrate-module skill for {program.upper()}."
     print(asyncio.run(run_stage("migrate", prompt, program.upper(), model, max_turns, hook,
                                 max_budget_usd=max_budget_usd)))
+
+
+@app.command("run-json", hidden=True)
+def run_json(spec: Path, out: Path) -> None:
+    """Run one stage from a JSON file of run_stage() arguments and write its RunRecord as JSON.
+
+    evals/run.py uses this to run the agent inside an isolated copy of the repo.
+    """
+    rec = asyncio.run(run_stage(**json.loads(spec.read_text())))
+    out.write_text(json.dumps(asdict(rec)))
 
 
 if __name__ == "__main__":

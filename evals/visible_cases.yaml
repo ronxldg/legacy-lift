@@ -1,0 +1,4 @@
+# Golden cases the agent may see during an eval run. Every other case is held back and used only for
+# scoring. These are the same three cases each program's first migration started from.
+CBACT04C: [case_001, case_002, case_003]
+CBTRN02C: [case_001, case_002, case_003]

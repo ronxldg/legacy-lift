@@ -19,7 +19,7 @@ legacy-lift handles migration the way a careful engineer would:
 2. **Pin down current behavior** with characterization (golden-master) tests. The original COBOL runs under GnuCOBOL, and its output files, console output and return code are captured.
 3. **Migrate** one program at a time to Python, re-running those tests after each change.
 
-The agent **can't write migrated code until characterization tests exist** for that program, so it can't skip step 2. Two layers enforce it: a `PreToolUse` hook on the file tools (with a reason the agent can act on), and an OS-level sandbox that makes the same paths read-only to Bash. The same layers keep the COBOL source and the captured goldens read-only.
+The agent **can't write migrated code until characterization tests exist** for that program, so it can't skip step 2. Two layers enforce it: a `PreToolUse` hook on the file tools (with a reason the agent can act on), and an OS-level sandbox that makes the same paths read-only to Bash. The same layers keep the COBOL source, the captured goldens and the shared library read-only.
 
 ## Results
 
@@ -59,9 +59,9 @@ because fixing them is a business decision. Evidence for each is in [FINDINGS.md
 
 ### Model comparison
 
-Not run yet. Planned: 3 runs per configuration, same program, same tests.
+Not run yet. Planned: 3 runs per configuration. The agent sees 3 cases and is scored on the 8 it doesn't see.
 
-| Config | Pass rate | Turns | Cost / program | Wall time |
+| Config | Unseen cases passed | Turns | Cost / program | Wall time |
 |---|---|---|---|---|
 | Sonnet, no Skills | | | | |
 | Sonnet + Skills + hook | | | | |
@@ -120,8 +120,7 @@ python -m legacylift.cobol_runner capture CBACT04C --case case_002
 legacy-lift map
 legacy-lift migrate CBACT04C
 
-# Run one eval configuration, 3 repeats. Use a separate clone: it deletes the program's code and the
-# shared migrated/records/ before each run.
+# Run one eval configuration, 3 repeats. The agent works in a temporary copy without the held-back cases.
 python -m evals.run --program CBACT04C --config sonnet_skills_hook
 ```
 
@@ -154,7 +153,9 @@ third_party/carddemo/    Cloned by setup script (git-ignored)
   never had to block anything in these runs, so we tested both guardrails separately.
 - **Our own tools had bugs that looked like results.** GnuCOBOL's default settings misread the sign stored
   in CardDemo's numbers, turning 123.41 into 123.40 with no error. Our decoder turned −0.00 into +0.00.
-  Our first sandbox check reported a pass when the agent wasn't logged in and had run nothing.
+  Our first sandbox check reported a pass when the agent wasn't logged in and had run nothing. The first
+  trial of the eval harness scored a good migration 0 of 11, because the scoring folder lacked the
+  copybooks it reads.
 
 ## Scope and limits
 

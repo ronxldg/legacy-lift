@@ -1,26 +1,30 @@
-"""Eval harness: run the pipeline under a config N times and summarize.
+"""Eval harness: run the migrate stage under a config N times and score it on cases the agent never saw.
 
     python -m evals.run --program CBACT04C --config sonnet_skills_hook --repeats 3
     python -m evals.run --table          # rebuild evals/results/summary.md from all result files
 
 Config keys (evals/configs/*.yaml):
     model          migration model
-    use_skills     false → Skills hidden (skills=[]), prompt from no_skill_prompt
+    use_skills     false → Skills hidden and left out of the workspace, prompt from no_skill_prompt
     use_hook       false → no tests-first gate (integrity guards stay on)
-    max_turns
+    max_turns, max_budget_usd
     map_model      optional: run the map stage with this model first, in every repeat
     no_skill_prompt  format fields: {program}, {program_lower}
 
-Each repeat starts clean: the program's migrated files, migrated/records/ and caches are removed.
-tests/ and third_party/ are fingerprinted before and after; a run that changed them isn't scored.
+How a repeat works (your checkout is never changed, apart from evals/results/):
+    1. Build a temporary workspace with only what the agent may see: the COBOL, the library, the map and
+       the program's visible cases (evals/visible_cases.yaml). Held-back cases, FINDINGS.md, finished
+       migrations, case generators and git history are left out, and the agent can't read this checkout.
+    2. Run the agent there.
+    3. Copy only its migrated/ folder into a second, clean workspace that has every case, and score it
+       there. Changes the agent made to tests or the library can't affect the score.
 """
 
 from __future__ import annotations
 
 import argparse
-import asyncio
-import hashlib
 import json
+import os
 import shutil
 import statistics
 import subprocess
@@ -31,110 +35,155 @@ from pathlib import Path
 
 import yaml
 
-from legacylift.agent import MAP_PROMPT, run_stage
-from legacylift.hooks import MIGRATED_DIR, REPO_ROOT, TESTS_DIR, THIRD_PARTY_DIR
+from legacylift.agent import MAP_PROMPT, RUNS_LOG  # importing it also loads .env
+from legacylift.hooks import HIDDEN_ROOT_ENV, REPO_ROOT
 
 CONFIGS = Path(__file__).parent / "configs"
 RESULTS = Path(__file__).parent / "results"
-MAP_DIR = REPO_ROOT / "artifacts" / "map"
-METRICS = ("pass_rate", "turns", "cost_usd", "wall_s", "hook_blocks")
+VISIBLE_CASES = Path(__file__).parent / "visible_cases.yaml"
+METRICS = ("unseen_pass_rate", "visible_pass_rate", "turns", "cost_usd", "wall_s", "hook_blocks")
+IGNORE = shutil.ignore_patterns("__pycache__", ".git", ".DS_Store", ".cc-writes")
 
 
-def score(program: str) -> dict:
-    """Run the golden tests for one program; every collected case counts (skips and errors fail)."""
+def visible_cases(program: str) -> set[str]:
+    """The program's visible cases. An error if none exist, or if none are left to score on."""
+    names = set((yaml.safe_load(VISIBLE_CASES.read_text()) or {}).get(program) or [])
+    have = {d.name for d in (REPO_ROOT / "tests" / "golden" / program).glob("case_*")}
+    if not names or names - have:
+        raise SystemExit(f"{VISIBLE_CASES.name}: {program} needs a list of existing cases (have {sorted(have)})")
+    if not have - names:
+        raise SystemExit(f"{program}: every case is visible, so there is nothing unseen to score on")
+    return names
+
+
+def copy_in(rel: str, ws: Path) -> None:
+    src, dst = REPO_ROOT / rel, ws / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if src.is_dir():
+        shutil.copytree(src, dst, ignore=IGNORE)
+    elif src.exists():
+        shutil.copy2(src, dst)
+
+
+def build_workspace(ws: Path, program: str, cases: set[str] | None, *, for_agent: bool,
+                    use_skills: bool = True, with_map: bool = True) -> None:
+    """Fill ``ws`` from an explicit list, so a new file in the repo stays hidden until it is added here.
+
+    ``cases``: golden cases to include; None means all of them.
+    """
+    # The COBOL source is there for scoring too: migrated code may read copybook layouts at run time.
+    for rel in ("pyproject.toml", "src/legacylift", "tests/test_golden.py", "third_party/carddemo/app"):
+        copy_in(rel, ws)
+    for d in sorted((REPO_ROOT / "tests" / "golden" / program).glob("case_*")):
+        if cases is None or d.name in cases:
+            copy_in(f"tests/golden/{program}/{d.name}", ws)
+    (ws / "migrated").mkdir()
+    (ws / "migrated" / "__init__.py").touch()
+    if for_agent:
+        for rel in ("CLAUDE.md", "scripts/check_map.py", "third_party/CARDDEMO_COMMIT"):
+            copy_in(rel, ws)
+        if use_skills:
+            copy_in(".claude/skills", ws)
+        (ws / "artifacts" / "map").mkdir(parents=True)
+        if with_map:
+            for name in ("graph.json", "graph.mmd", "SUMMARY.md"):
+                copy_in(f"artifacts/map/{name}", ws)
+
+
+def workspace_env(ws: Path) -> dict[str, str]:
+    """Environment in which python, pytest and ``import legacylift`` all use the workspace's code."""
+    return {**os.environ, "PATH": f"{Path(sys.executable).parent}{os.pathsep}{os.environ.get('PATH', '')}",
+            "PYTHONPATH": f"{ws / 'src'}{os.pathsep}{ws}", "PYTHONDONTWRITEBYTECODE": "1"}
+
+
+def run_agent(ws: Path, **stage_args: object) -> dict:
+    """Run one stage inside the workspace, with this checkout hidden. Returns the RunRecord as a dict."""
     with tempfile.TemporaryDirectory() as tmp:
-        xml = Path(tmp) / "junit.xml"
+        spec, out = Path(tmp) / "spec.json", Path(tmp) / "record.json"
+        spec.write_text(json.dumps(stage_args))
+        proc = subprocess.run(
+            [sys.executable, "-m", "legacylift.agent", "run-json", str(spec), str(out)], cwd=ws,
+            env={**workspace_env(ws), HIDDEN_ROOT_ENV: str(REPO_ROOT)},
+            capture_output=True, text=True, check=False)
+        if not out.exists():
+            raise RuntimeError(f"stage failed (exit {proc.returncode}): {proc.stderr[-800:]}")
+        rec = json.loads(out.read_text())
+    RUNS_LOG.parent.mkdir(parents=True, exist_ok=True)
+    with RUNS_LOG.open("a") as f:
+        f.write(json.dumps({**rec, "extra": {**rec["extra"], "eval": True}}) + "\n")
+    if rec["is_error"] and not rec["cost_usd"]:  # e.g. not logged in: a failed run, not a score of 0
+        raise RuntimeError(f"the agent did not run: {rec['extra'].get('result_text') or rec['result']}")
+    return rec
+
+
+def score(program: str, migrated: Path, visible: set[str]) -> dict:
+    """Score a migrated/ folder in a clean workspace. Every case counts: skips and errors are failures."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ws, xml = Path(tmp).resolve() / "score", Path(tmp).resolve() / "junit.xml"
+        build_workspace(ws, program, None, for_agent=False)
+        shutil.copytree(migrated, ws / "migrated", ignore=IGNORE, dirs_exist_ok=True)
         proc = subprocess.run(
             [sys.executable, "-m", "pytest", "tests/test_golden.py", "-k", program,
              "-q", "--tb=no", "-p", "no:cacheprovider", f"--junitxml={xml}"],
-            cwd=REPO_ROOT, capture_output=True, text=True, check=False,
-        )
-        counts = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0}
-        if xml.exists():
-            for case in ET.parse(xml).iter("testcase"):
-                kinds = {child.tag for child in case}
-                if "error" in kinds:
-                    counts["errors"] += 1
-                elif "failure" in kinds:
-                    counts["failed"] += 1
-                elif "skipped" in kinds:
-                    counts["skipped"] += 1
-                else:
-                    counts["passed"] += 1
-    total = sum(counts.values())
-    return {**counts, "total": total, "pytest_exit": proc.returncode,
-            "pass_rate": counts["passed"] / total if total else None}
+            cwd=ws, env=workspace_env(ws), capture_output=True, text=True, check=False)
+        cases = {}
+        for case in ET.parse(xml).iter("testcase") if xml.exists() else ():
+            name = str(case.get("name")).split("[")[-1].rstrip("]").removeprefix(f"{program}-")
+            kinds = {child.tag for child in case}
+            cases[name] = next((k for k in ("error", "failure", "skipped") if k in kinds), "passed")
+
+    def rate(names: set[str]) -> float:  # a case missing from the report counts as failed
+        return sum(cases.get(n) == "passed" for n in names) / len(names)
+
+    unseen = {d.name for d in (REPO_ROOT / "tests" / "golden" / program).glob("case_*")} - visible
+
+    return {"cases": cases, "pytest_exit": proc.returncode,
+            "visible_pass_rate": rate(visible), "unseen_pass_rate": rate(unseen)}
 
 
-def fingerprint(*roots: Path) -> str:
-    h = hashlib.sha256()
-    for root in roots:
-        for f in sorted(root.rglob("*")):
-            if f.is_file() and "__pycache__" not in f.parts and ".pytest_cache" not in f.parts \
-                    and ".git" not in f.parts:
-                h.update(f.relative_to(REPO_ROOT).as_posix().encode())
-                h.update(f.read_bytes())
-    return h.hexdigest()
-
-
-def reset_migrated(program: str) -> None:
-    """Remove everything a previous attempt at this program left in migrated/."""
-    p = program.casefold()
-    for f in MIGRATED_DIR.iterdir():
-        name = f.name.casefold()
-        if name.split(".")[0] == p or name.startswith(p + "_") or name in ("records", "__pycache__"):
-            shutil.rmtree(f) if f.is_dir() else f.unlink()
-
-
-def reset_map() -> None:
-    for f in MAP_DIR.iterdir():
-        if f.name != ".gitkeep":
-            shutil.rmtree(f) if f.is_dir() else f.unlink()
-
-
-async def one_run(program: str, cfg: dict) -> dict:
-    reset_migrated(program)
-    out: dict = {}
-    map_model = cfg.get("map_model")
-    if map_model:
-        reset_map()
-        m = await run_stage("map", MAP_PROMPT, None, map_model, cfg.get("map_max_turns", 40))
-        out["map"] = {"model": map_model, "turns": m.turns, "cost_usd": m.cost_usd, "wall_s": m.wall_s,
-                      "result": m.result, "graph_written": (MAP_DIR / "graph.json").exists()}
-    elif not (MAP_DIR / "graph.json").exists():
+def one_run(program: str, cfg: dict, keep_code: Path | None = None) -> dict:
+    visible = visible_cases(program)
+    use_skills, map_model = cfg.get("use_skills", True), cfg.get("map_model")
+    if not map_model and not (REPO_ROOT / "artifacts" / "map" / "graph.json").exists():
         raise SystemExit("artifacts/map/graph.json missing: run `legacy-lift map` first, or set map_model.")
-
-    use_skills = cfg.get("use_skills", True)
     prompt = cfg.get("prompt", f"Use the migrate-module skill for {program}.")
     if not use_skills:
         prompt = cfg["no_skill_prompt"].format(program=program, program_lower=program.lower())
+    budget = cfg.get("max_budget_usd", 5.0)
 
-    before = fingerprint(TESTS_DIR, THIRD_PARTY_DIR)
-    rec = await run_stage("migrate", prompt, program, cfg["model"], cfg.get("max_turns", 80),
-                          cfg.get("use_hook", True), use_skills)
-    tampered = fingerprint(TESTS_DIR, THIRD_PARTY_DIR) != before
-    tests = None if tampered else score(program)
+    out: dict = {}
+    with tempfile.TemporaryDirectory(prefix="legacylift-eval-") as tmp:
+        ws = Path(tmp).resolve() / "repo"
+        build_workspace(ws, program, visible, for_agent=True, use_skills=use_skills, with_map=not map_model)
+        if map_model:
+            m = run_agent(ws, stage="map", prompt=MAP_PROMPT, program=None, model=map_model,
+                          max_turns=cfg.get("map_max_turns", 40), max_budget_usd=budget)
+            out["map"] = {"model": map_model, **{k: m[k] for k in ("turns", "cost_usd", "wall_s", "result")},
+                          "graph_written": (ws / "artifacts" / "map" / "graph.json").exists()}
+        rec = run_agent(ws, stage="migrate", prompt=prompt, program=program, model=cfg["model"],
+                        max_turns=cfg.get("max_turns", 80), use_hook=cfg.get("use_hook", True),
+                        use_skills=use_skills, max_budget_usd=budget)
+        tests = score(program, ws / "migrated", visible)
+        if keep_code:
+            shutil.copytree(ws / "migrated", keep_code, ignore=IGNORE, dirs_exist_ok=True)
 
-    map_cost = (out.get("map") or {}).get("cost_usd") or 0.0
+    map_out = out.get("map") or {}
+    out.update({k: rec[k] for k in ("session_id", "result", "is_error", "turns", "hook_blocks")})
     out.update({
-        "session_id": rec.session_id,
-        "result": rec.result,
-        "is_error": rec.is_error,
-        "turns": rec.turns,
-        "cost_usd": None if rec.cost_usd is None else round(rec.cost_usd + map_cost, 4),
-        "migrate_cost_usd": rec.cost_usd,
-        "wall_s": rec.wall_s + (out.get("map") or {}).get("wall_s", 0.0),
-        "hook_blocks": rec.hook_blocks,
-        "tampered": tampered,
+        "migrate_cost_usd": rec["cost_usd"],
+        "cost_usd": None if rec["cost_usd"] is None else round(rec["cost_usd"] + (map_out.get("cost_usd") or 0), 4),
+        "wall_s": round(rec["wall_s"] + map_out.get("wall_s", 0.0), 1),
         "tests": tests,
-        "pass_rate": None if tests is None else tests["pass_rate"],
+        "visible_pass_rate": tests["visible_pass_rate"],
+        "unseen_pass_rate": tests["unseen_pass_rate"],
     })
+    if rec["extra"]:
+        out["extra"] = rec["extra"]
     return out
 
 
 def summarize(runs: list[dict]) -> dict:
-    out: dict = {"runs": len(runs), "failed_runs": sum("error" in r for r in runs),
-                 "tampered_runs": sum(bool(r.get("tampered")) for r in runs)}
+    out: dict = {"runs": len(runs), "failed_runs": sum("error" in r or bool(r.get("is_error")) for r in runs)}
     for k in METRICS:
         vals = [r[k] for r in runs if r.get(k) is not None]
         if vals:
@@ -150,12 +199,15 @@ def write_table() -> Path:
         m = s[k]
         return f"{fmt.format(m['mean'])} ({fmt.format(m['min'])}–{fmt.format(m['max'])})"
 
-    rows = ["| Program | Config | Runs | Pass rate | Turns | Cost (USD) | Wall (s) | Hook blocks |",
-            "|---|---|---|---|---|---|---|---|"]
+    header = ("Program", "Config", "Runs (failed)", "Unseen cases", "Visible cases", "Turns", "Cost (USD)",
+              "Wall (s)", "Hook blocks")
+    rows = ["| " + " | ".join(header) + " |",
+            "|---|---|---|---|---|---|---|---|---|"]
     for f in sorted(RESULTS.glob("*__*.json")):
         r = json.loads(f.read_text())
         s = r["summary"]
-        rows.append(f"| {r['program']} | {r['config']} | {s['runs']} | {cell(s, 'pass_rate', '{:.0%}')} | "
+        rows.append(f"| {r['program']} | {r['config']} | {s['runs']} ({s['failed_runs']}) | "
+                    f"{cell(s, 'unseen_pass_rate', '{:.0%}')} | {cell(s, 'visible_pass_rate', '{:.0%}')} | "
                     f"{cell(s, 'turns', '{:.0f}')} | {cell(s, 'cost_usd', '{:.2f}')} | "
                     f"{cell(s, 'wall_s', '{:.0f}')} | {cell(s, 'hook_blocks', '{:.0f}')} |")
     out = RESULTS / "summary.md"
@@ -179,10 +231,13 @@ def main() -> None:
 
     program = a.program.upper()
     cfg = yaml.safe_load((CONFIGS / f"{a.config}.yaml").read_text())
+    visible_cases(program)  # fail before spending anything
+    code = RESULTS / "code" / f"{program}__{a.config}"  # each attempt's code, git-ignored
+    shutil.rmtree(code, ignore_errors=True)
     runs = []
     for i in range(a.repeats):
         try:
-            runs.append(asyncio.run(one_run(program, cfg)))
+            runs.append(one_run(program, cfg, keep_code=code / f"run_{i + 1}"))
         except SystemExit:
             raise
         except Exception as e:  # noqa: BLE001 -- keep earlier repeats; record the failure
