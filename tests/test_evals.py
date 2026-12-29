@@ -108,10 +108,31 @@ def test_program_without_visible_list_is_refused() -> None:
         evals_run.visible_cases("CBTRN03C")
 
 
-def test_table(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+CUT_OFF = {"is_error": True, "result": "success", "unseen_pass_rate": 0.0, "visible_pass_rate": 0.0}
+
+
+def test_table_leaves_out_cut_off_runs(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setattr(evals_run, "RESULTS", tmp_path)
-    runs = [{"unseen_pass_rate": 1.0, "visible_pass_rate": 1.0, "cost_usd": 0.2},
-            {"unseen_pass_rate": 0.5, "visible_pass_rate": 1.0, "cost_usd": 0.4}, {"error": "boom"}]
-    (tmp_path / "P__c.json").write_text(json.dumps(
-        {"program": "P", "config": "c", "summary": evals_run.summarize(runs)}))
-    assert "| P | c | 3 (1) | 75% (50%–100%) | 100% (100%–100%) |" in evals_run.write_table().read_text()
+    runs = [{"unseen_pass_rate": 1.0, "visible_pass_rate": 1.0},
+            {"unseen_pass_rate": 0.5, "visible_pass_rate": 1.0, "is_error": True, "result": "error_max_turns"},
+            CUT_OFF, {"error": "boom"}]
+    (tmp_path / "P__c.json").write_text(json.dumps({"program": "P", "config": "c", "runs": runs}))
+    assert "| P | c | 2 (2) | 75% (50%–100%) | 100% (100%–100%) |" in evals_run.write_table().read_text()
+
+
+def test_resume_runs_only_what_is_missing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    (tmp_path / "c.yaml").write_text("model: fake\n")
+    monkeypatch.setattr(evals_run, "RESULTS", tmp_path)
+    monkeypatch.setattr(evals_run, "CONFIGS", tmp_path)
+    monkeypatch.setattr(evals_run, "one_run", lambda *a, **k: {"session_id": "new"})
+    monkeypatch.setattr("sys.argv", ["run", "--program", PROGRAM, "--config", "c", "--resume"])
+    f = tmp_path / f"{PROGRAM}__c.json"
+    old = {"program": PROGRAM, "config": "c", "config_values": {"model": "fake"},
+           "runs": [{"session_id": "old"}, CUT_OFF, {"error": "boom"}]}
+    f.write_text(json.dumps(old))
+    evals_run.main()
+    assert [r["session_id"] for r in json.loads(f.read_text())["runs"]] == ["old", "new", "new"]
+
+    f.write_text(json.dumps({**old, "config_values": {"model": "other"}}))
+    with pytest.raises(SystemExit):
+        evals_run.main()

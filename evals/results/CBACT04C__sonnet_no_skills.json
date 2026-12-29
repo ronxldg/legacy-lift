@@ -1,0 +1,137 @@
+{
+  "program": "CBACT04C",
+  "config": "sonnet_no_skills",
+  "config_values": {
+    "model": "claude-sonnet-5-5",
+    "use_skills": false,
+    "use_hook": true,
+    "max_turns": 80,
+    "no_skill_prompt": "Translate the COBOL program {program} in third_party/carddemo/app/cbl/ to Python at migrated/{program_lower}.py. It must define main(dd_paths: dict[str, Path], params: dict) -> int, where dd_paths maps each DD name to its file and the return value is the COBOL return code. Golden-master tests are in tests/golden/{program}/; run pytest tests/test_golden.py -k {program}."
+  },
+  "runs": [
+    {
+      "session_id": "4de7bcf7-1405-4315-bc32-c5e0a7d06a5c",
+      "result": "success",
+      "is_error": false,
+      "turns": 11,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.27295289999999994,
+      "cost_usd": 0.273,
+      "wall_s": 72.5,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.875
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.875
+    },
+    {
+      "session_id": "2cd7d02e-79ad-45dd-890b-d2177792e3c0",
+      "result": "success",
+      "is_error": false,
+      "turns": 9,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.22901280000000002,
+      "cost_usd": 0.229,
+      "wall_s": 73.2,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    },
+    {
+      "session_id": "1bd1550a-4ef9-4e7d-827b-2b7f6b93793d",
+      "result": "success",
+      "is_error": false,
+      "turns": 13,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.2476454,
+      "cost_usd": 0.2476,
+      "wall_s": 74.9,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "cut_off_runs": 0,
+    "unseen_pass_rate": {
+      "mean": 0.958,
+      "min": 0.875,
+      "max": 1.0
+    },
+    "visible_pass_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "turns": {
+      "mean": 11,
+      "min": 9,
+      "max": 13
+    },
+    "cost_usd": {
+      "mean": 0.25,
+      "min": 0.229,
+      "max": 0.273
+    },
+    "wall_s": {
+      "mean": 73.533,
+      "min": 72.5,
+      "max": 74.9
+    },
+    "hook_blocks": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    }
+  }
+}

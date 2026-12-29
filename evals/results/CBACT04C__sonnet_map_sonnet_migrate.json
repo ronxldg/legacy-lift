@@ -1,0 +1,161 @@
+{
+  "program": "CBACT04C",
+  "config": "sonnet_map_sonnet_migrate",
+  "config_values": {
+    "model": "claude-sonnet-5-5",
+    "map_model": "claude-sonnet-5-5",
+    "use_skills": true,
+    "use_hook": true,
+    "max_turns": 80
+  },
+  "runs": [
+    {
+      "map": {
+        "model": "claude-sonnet-5-5",
+        "turns": 13,
+        "cost_usd": 0.27068859999999995,
+        "wall_s": 90.2,
+        "result": "success",
+        "graph_written": true
+      },
+      "session_id": "edbaeb9d-f514-4603-8ba5-b093550b5638",
+      "result": "success",
+      "is_error": false,
+      "turns": 11,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.2839341,
+      "cost_usd": 0.5546,
+      "wall_s": 176.7,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    },
+    {
+      "map": {
+        "model": "claude-sonnet-5-5",
+        "turns": 19,
+        "cost_usd": 0.23634899999999998,
+        "wall_s": 86.3,
+        "result": "success",
+        "graph_written": true
+      },
+      "session_id": "b7a4b0e5-3ec2-481e-b63e-b3219e2edf31",
+      "result": "success",
+      "is_error": false,
+      "turns": 13,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.30463770000000007,
+      "cost_usd": 0.541,
+      "wall_s": 188.0,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.875
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.875
+    },
+    {
+      "map": {
+        "model": "claude-sonnet-5-5",
+        "turns": 11,
+        "cost_usd": 0.22513839999999996,
+        "wall_s": 60.6,
+        "result": "success",
+        "graph_written": true
+      },
+      "session_id": "38e59305-3916-4c0f-9bff-99e150a084ce",
+      "result": "success",
+      "is_error": false,
+      "turns": 23,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.38343859999999996,
+      "cost_usd": 0.6086,
+      "wall_s": 187.5,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "failure",
+          "case_010": "failure",
+          "case_011": "passed"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.625
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.625
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "cut_off_runs": 0,
+    "unseen_pass_rate": {
+      "mean": 0.833,
+      "min": 0.625,
+      "max": 1.0
+    },
+    "visible_pass_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "turns": {
+      "mean": 15.667,
+      "min": 11,
+      "max": 23
+    },
+    "cost_usd": {
+      "mean": 0.568,
+      "min": 0.541,
+      "max": 0.6086
+    },
+    "wall_s": {
+      "mean": 184.067,
+      "min": 176.7,
+      "max": 188.0
+    },
+    "hook_blocks": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    }
+  }
+}

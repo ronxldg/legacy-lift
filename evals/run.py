@@ -1,6 +1,7 @@
 """Eval harness: run the migrate stage under a config N times and score it on cases the agent never saw.
 
     python -m evals.run --program CBACT04C --config sonnet_skills_hook --repeats 3
+    python -m evals.run --program CBACT04C --config sonnet_skills_hook --resume   # only the missing runs
     python -m evals.run --table          # rebuild evals/results/summary.md from all result files
 
 Config keys (evals/configs/*.yaml):
@@ -18,6 +19,9 @@ How a repeat works (your checkout is never changed, apart from evals/results/):
     2. Run the agent there.
     3. Copy only its migrated/ folder into a second, clean workspace that has every case, and score it
        there. Changes the agent made to tests or the library can't affect the score.
+
+A run cut off by an API error (no credit, outage) says nothing about the agent, so it is recorded but left
+out of the averages. A run that hits its own turn or cost limit does count.
 """
 
 from __future__ import annotations
@@ -182,8 +186,15 @@ def one_run(program: str, cfg: dict, keep_code: Path | None = None) -> dict:
     return out
 
 
-def summarize(runs: list[dict]) -> dict:
-    out: dict = {"runs": len(runs), "failed_runs": sum("error" in r or bool(r.get("is_error")) for r in runs)}
+def completed(run: dict) -> bool:
+    """False if the harness or the API failed. The SDK reports an API error as is_error with result
+    "success"; the agent's own limits have results such as "error_max_turns"."""
+    return "error" not in run and not (run.get("is_error") and run.get("result") == "success")
+
+
+def summarize(all_runs: list[dict]) -> dict:
+    runs = [r for r in all_runs if completed(r)]
+    out: dict = {"runs": len(runs), "cut_off_runs": len(all_runs) - len(runs)}
     for k in METRICS:
         vals = [r[k] for r in runs if r.get(k) is not None]
         if vals:
@@ -199,14 +210,14 @@ def write_table() -> Path:
         m = s[k]
         return f"{fmt.format(m['mean'])} ({fmt.format(m['min'])}–{fmt.format(m['max'])})"
 
-    header = ("Program", "Config", "Runs (failed)", "Unseen cases", "Visible cases", "Turns", "Cost (USD)",
+    header = ("Program", "Config", "Runs (cut off)", "Unseen cases", "Visible cases", "Turns", "Cost (USD)",
               "Wall (s)", "Hook blocks")
     rows = ["| " + " | ".join(header) + " |",
             "|---|---|---|---|---|---|---|---|---|"]
     for f in sorted(RESULTS.glob("*__*.json")):
         r = json.loads(f.read_text())
-        s = r["summary"]
-        rows.append(f"| {r['program']} | {r['config']} | {s['runs']} ({s['failed_runs']}) | "
+        s = summarize(r["runs"])
+        rows.append(f"| {r['program']} | {r['config']} | {s['runs']} ({s['cut_off_runs']}) | "
                     f"{cell(s, 'unseen_pass_rate', '{:.0%}')} | {cell(s, 'visible_pass_rate', '{:.0%}')} | "
                     f"{cell(s, 'turns', '{:.0f}')} | {cell(s, 'cost_usd', '{:.2f}')} | "
                     f"{cell(s, 'wall_s', '{:.0f}')} | {cell(s, 'hook_blocks', '{:.0f}')} |")
@@ -220,6 +231,8 @@ def main() -> None:
     ap.add_argument("--program")
     ap.add_argument("--config")
     ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--resume", action="store_true",
+                    help="keep completed runs from the last result file and run only the missing ones")
     ap.add_argument("--table", action="store_true", help="only rebuild summary.md")
     a = ap.parse_args()
     RESULTS.mkdir(exist_ok=True)
@@ -232,12 +245,21 @@ def main() -> None:
     program = a.program.upper()
     cfg = yaml.safe_load((CONFIGS / f"{a.config}.yaml").read_text())
     visible_cases(program)  # fail before spending anything
+    result_file = RESULTS / f"{program}__{a.config}.json"
     code = RESULTS / "code" / f"{program}__{a.config}"  # each attempt's code, git-ignored
-    shutil.rmtree(code, ignore_errors=True)
     runs = []
-    for i in range(a.repeats):
+    if a.resume and result_file.exists():
+        old = json.loads(result_file.read_text())
+        if old["config_values"] != cfg:
+            raise SystemExit(f"{a.config} has changed since its last run, so old and new runs can't be mixed")
+        runs = [r for r in old["runs"] if completed(r)]
+    else:
+        shutil.rmtree(code, ignore_errors=True)
+    for i in range(len(runs), a.repeats):
         try:
-            runs.append(one_run(program, cfg, keep_code=code / f"run_{i + 1}"))
+            keep = code / f"run_{i + 1}"
+            shutil.rmtree(keep, ignore_errors=True)  # left by a cut-off run
+            runs.append(one_run(program, cfg, keep_code=keep))
         except SystemExit:
             raise
         except Exception as e:  # noqa: BLE001 -- keep earlier repeats; record the failure
@@ -245,7 +267,7 @@ def main() -> None:
         print(f"repeat {i + 1}/{a.repeats}: {json.dumps(runs[-1])[:300]}")
     result = {"program": program, "config": a.config, "config_values": cfg,
               "runs": runs, "summary": summarize(runs)}
-    (RESULTS / f"{program}__{a.config}.json").write_text(json.dumps(result, indent=2))
+    result_file.write_text(json.dumps(result, indent=2))
     print(json.dumps(result["summary"], indent=2))
     print(write_table())
 

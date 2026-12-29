@@ -5,7 +5,7 @@
 Built on the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) and run against [AWS CardDemo](https://github.com/aws-samples/aws-mainframe-modernization-carddemo), a public sample credit-card system written in COBOL.
 
 > Status (Dec 2026): two batch programs migrated, each matching the COBOL byte for byte on all of its
-> golden cases. The model comparison hasn't been run yet.
+> golden cases. A 15-run model comparison is below.
 
 ---
 
@@ -59,15 +59,25 @@ because fixing them is a business decision. Evidence for each is in [FINDINGS.md
 
 ### Model comparison
 
-Not run yet. Planned: 3 runs per configuration. The agent sees 3 cases and is scored on the 8 it doesn't see.
+CBACT04C, 3 runs per configuration. The agent sees 3 cases and is scored on the 8 it doesn't see. Figures are
+averages, with the range in brackets.
 
-| Config | Unseen cases passed | Turns | Cost / program | Wall time |
+| Config | Unseen cases passed | Runs with all 8 right | Cost | Agent time |
 |---|---|---|---|---|
-| Sonnet, no Skills | | | | |
-| Sonnet + Skills + hook | | | | |
-| Opus + Skills + hook | | | | |
-| Sonnet mapping → Sonnet migration (control) | | | | |
-| Haiku mapping → Sonnet migration | | | | |
+| Sonnet, no Skills | 96% (88–100%) | 2 of 3 | $0.25 | 74 s |
+| Sonnet + Skills | 92% (88–100%) | 1 of 3 | $0.33 | 111 s |
+| Opus + Skills | 96% (88–100%) | 2 of 3 | $1.08 | 201 s |
+| Sonnet maps the codebase first, then migrates with Skills | 83% (62–100%) | 1 of 3 | $0.57 | 184 s |
+| Haiku maps the codebase first, Sonnet migrates with Skills | 79% (50–100%) | 1 of 3 | $0.49 | 331 s |
+
+- **No configuration clearly won.** The gaps are smaller than the spread between identical runs.
+- **Our Skills didn't measurably help**, and Opus cost about three times as much as Sonnet for no clear gain.
+- **Passing the visible tests wasn't enough.** All 15 runs passed every visible case, but 8 of them failed at
+  least one unseen case.
+- **Every failure was console text when an input file was missing.** No run got a calculation or an output
+  file wrong.
+
+[ARCHITECTURE.md](ARCHITECTURE.md) covers the method and its limits. Raw results are in `evals/results/`.
 
 ## Demo
 
@@ -142,6 +152,8 @@ third_party/carddemo/    Cloned by setup script (git-ignored)
 - **Passing every visible test didn't mean the code was right.** The first CBACT04C migration passed all
   3 cases the agent could see. Reading it against the COBOL turned up an error message missing its status
   code. For CBTRN02C we held back 8 cases until the first attempt was done, and 2 of them failed.
+- **Our Skills didn't beat a plain prompt.** On CBACT04C, Sonnet did as well without them, in fewer turns and
+  for less money. The project's `CLAUDE.md` and the guardrails were the same in both.
 - **The sample data tested almost nothing.** CBACT04C calculates interest, but every balance in CardDemo's
   sample file is zero, so a migration with the formula wrong would have passed. We built cases for
   rounding, overflow, negative amounts and missing files.

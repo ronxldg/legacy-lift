@@ -71,8 +71,9 @@ mainframe normally provides:
    parsed numbers would hide. The cost is that harmless differences also fail, and someone has to decide
    whether they matter.
 
-7. **Which model for which stage: not decided.** Both migrations and the map used Claude Sonnet 5.5. The
-   harness can compare cheaper mapping and a larger migration model, but those runs haven't happened.
+7. **Sonnet for both stages, for now.** In our small comparison (section 6), Opus cost about three times as
+   much with no clear gain. Haiku made cheaper maps, but took longer and hit its turn limit in one of three
+   runs. The results are too close to rule either out.
 
 ## 4. Golden test format
 
@@ -129,9 +130,8 @@ repeat has three steps:
 Skipped cases, errors and missing cases count as failures. The no-Skills baseline keeps every guardrail, so
 it differs from the main configuration only in the Skills and the prompt.
 
-**The comparison hasn't been run yet.** One trial run of the harness, with Sonnet and Skills on CBACT04C,
-passed 3 of 3 visible and 7 of 8 unseen cases for $0.34. It missed the same inconsistent error message as our
-original first attempt (section 6).
+A run cut off by an API error is recorded but left out of the averages. A run that hits its own turn or cost
+limit counts.
 
 Limits to report with the results:
 
@@ -152,7 +152,32 @@ One run per program, Claude Sonnet 5.5. "Unseen" cases were captured after the f
 
 The README explains how far these numbers can be trusted.
 
-### Every mismatch we saw
+### Comparing configurations
+
+CBACT04C, 3 runs each, scored on 8 unseen cases per run. All 15 runs passed every visible case.
+
+| Configuration | Unseen cases passed, by run | Total | Average cost |
+|---|---|---|---|
+| Sonnet, no Skills | 7, 8, 8 | 23 of 24 | $0.25 |
+| Sonnet + Skills | 7, 7, 8 | 22 of 24 | $0.33 |
+| Opus + Skills | 8, 8, 7 | 23 of 24 | $1.08 |
+| Sonnet map, then Sonnet + Skills | 8, 7, 5 | 20 of 24 | $0.57 |
+| Haiku map, then Sonnet + Skills | 7, 4, 8 | 19 of 24 | $0.49 |
+
+- **The differences are within the noise.** Rows 2 and 4 use the same model and Skills, and differ only in
+  whether the map was reused or rebuilt. They are still 2 cases apart.
+- **The Skills showed no benefit on this program.** They added turns and cost. They may matter more for
+  larger programs, or for people running the process, but we haven't shown that.
+- **Every failure was on a missing-file path.** The console text was wrong and the files were right. In 8 of
+  the 15 runs the agent dropped the status code from one message. One of those runs also reworded messages
+  instead of copying them, and another left out the startup line.
+- **The lesson is about tests, not models.** None of the 3 visible cases has a missing file, so nothing told
+  the agent it was wrong. Adding one would probably help more than changing the model.
+
+The 15 runs cost $8.16 in total. Our account ran out of credit partway through, so the runs were done in two
+batches, with up to five running at once.
+
+### Mismatches in the original migrations
 
 | Cause | Example | Found by | Fix |
 |---|---|---|---|
