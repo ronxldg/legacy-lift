@@ -1,0 +1,161 @@
+{
+  "program": "CBACT04C",
+  "config": "haiku_map_sonnet_migrate",
+  "config_values": {
+    "model": "claude-sonnet-5-5",
+    "map_model": "claude-haiku-5-5",
+    "use_skills": true,
+    "use_hook": true,
+    "max_turns": 80
+  },
+  "runs": [
+    {
+      "map": {
+        "model": "claude-haiku-5-5",
+        "turns": 41,
+        "cost_usd": 0.19534057000000002,
+        "wall_s": 268.2,
+        "result": "error_max_turns",
+        "graph_written": true
+      },
+      "session_id": "972da9e5-a1e5-4939-a528-96cb8b8ccfb9",
+      "result": "success",
+      "is_error": false,
+      "turns": 19,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.5345511,
+      "cost_usd": 0.7299,
+      "wall_s": 390.1,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.875
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.875
+    },
+    {
+      "map": {
+        "model": "claude-haiku-5-5",
+        "turns": 26,
+        "cost_usd": 0.06345966,
+        "wall_s": 226.6,
+        "result": "success",
+        "graph_written": true
+      },
+      "session_id": "819da9be-4b0d-4e7e-b719-026e516fa3d1",
+      "result": "success",
+      "is_error": false,
+      "turns": 21,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.3376923,
+      "cost_usd": 0.4012,
+      "wall_s": 331.7,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "failure",
+          "case_010": "failure",
+          "case_011": "failure"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.5
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.5
+    },
+    {
+      "map": {
+        "model": "claude-haiku-5-5",
+        "turns": 19,
+        "cost_usd": 0.037836840000000004,
+        "wall_s": 191.8,
+        "result": "success",
+        "graph_written": true
+      },
+      "session_id": "2b33f798-53f6-40f4-a1ec-77d571af826d",
+      "result": "success",
+      "is_error": false,
+      "turns": 15,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.2943153,
+      "cost_usd": 0.3322,
+      "wall_s": 270.2,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "cut_off_runs": 0,
+    "unseen_pass_rate": {
+      "mean": 0.792,
+      "min": 0.5,
+      "max": 1.0
+    },
+    "visible_pass_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "turns": {
+      "mean": 18.333,
+      "min": 15,
+      "max": 21
+    },
+    "cost_usd": {
+      "mean": 0.488,
+      "min": 0.3322,
+      "max": 0.7299
+    },
+    "wall_s": {
+      "mean": 330.667,
+      "min": 270.2,
+      "max": 390.1
+    },
+    "hook_blocks": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    }
+  }
+}

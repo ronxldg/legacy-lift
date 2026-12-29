@@ -1,0 +1,6 @@
+# Control for haiku_map_sonnet_migrate: identical pipeline with Sonnet mapping.
+model: claude-sonnet-5-5
+map_model: claude-sonnet-5-5
+use_skills: true
+use_hook: true
+max_turns: 80

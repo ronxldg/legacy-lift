@@ -1,0 +1,136 @@
+{
+  "program": "CBACT04C",
+  "config": "opus_skills_hook",
+  "config_values": {
+    "model": "claude-opus-5-5",
+    "use_skills": true,
+    "use_hook": true,
+    "max_turns": 80
+  },
+  "runs": [
+    {
+      "session_id": "dc5354aa-89aa-4cb4-8dee-a4c7c95bf9ca",
+      "result": "success",
+      "is_error": false,
+      "turns": 21,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.9659354000000001,
+      "cost_usd": 0.9659,
+      "wall_s": 198.1,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    },
+    {
+      "session_id": "88536c3e-149f-4ca6-9d42-e6f0e22e6f3b",
+      "result": "success",
+      "is_error": false,
+      "turns": 26,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 0.9703973999999999,
+      "cost_usd": 0.9704,
+      "wall_s": 188.6,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "passed",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 0,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 1.0
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 1.0
+    },
+    {
+      "session_id": "7abb29a3-a723-461b-964d-2eabe37bb3a7",
+      "result": "success",
+      "is_error": false,
+      "turns": 25,
+      "hook_blocks": 0,
+      "migrate_cost_usd": 1.3150723999999998,
+      "cost_usd": 1.3151,
+      "wall_s": 216.9,
+      "tests": {
+        "cases": {
+          "case_001": "passed",
+          "case_002": "passed",
+          "case_003": "passed",
+          "case_004": "passed",
+          "case_005": "failure",
+          "case_006": "passed",
+          "case_007": "passed",
+          "case_008": "passed",
+          "case_009": "passed",
+          "case_010": "passed",
+          "case_011": "passed"
+        },
+        "pytest_exit": 1,
+        "visible_pass_rate": 1.0,
+        "unseen_pass_rate": 0.875
+      },
+      "visible_pass_rate": 1.0,
+      "unseen_pass_rate": 0.875
+    }
+  ],
+  "summary": {
+    "runs": 3,
+    "cut_off_runs": 0,
+    "unseen_pass_rate": {
+      "mean": 0.958,
+      "min": 0.875,
+      "max": 1.0
+    },
+    "visible_pass_rate": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "turns": {
+      "mean": 24,
+      "min": 21,
+      "max": 26
+    },
+    "cost_usd": {
+      "mean": 1.084,
+      "min": 0.9659,
+      "max": 1.3151
+    },
+    "wall_s": {
+      "mean": 201.2,
+      "min": 188.6,
+      "max": 216.9
+    },
+    "hook_blocks": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    }
+  }
+}

@@ -1,0 +1,3184 @@
+{
+  "programs": [
+    {
+      "id": "CBPAUP0C",
+      "path": "app-authorization-ims-db2-mq/cbl/CBPAUP0C.cbl",
+      "kind": "batch",
+      "loc": 266,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COPAUA0C",
+      "path": "app-authorization-ims-db2-mq/cbl/COPAUA0C.cbl",
+      "kind": "online",
+      "loc": 771,
+      "copybooks": [
+        "CCPAUERY",
+        "CCPAURLY",
+        "CCPAURQY",
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "CMQGMOV",
+        "CMQMDV",
+        "CMQODV",
+        "CMQPMOV",
+        "CMQTML",
+        "CMQV",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVCUS01Y"
+      ],
+      "files": [],
+      "calls": [
+        "MQCLOSE",
+        "MQGET",
+        "MQOPEN",
+        "MQPUT1"
+      ],
+      "dynamic_calls": [
+        "IF"
+      ],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": true
+    },
+    {
+      "id": "COPAUS0C",
+      "path": "app-authorization-ims-db2-mq/cbl/COPAUS0C.cbl",
+      "kind": "online",
+      "loc": 792,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "COCOM01Y",
+        "COPAU00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COPAUS1C",
+      "path": "app-authorization-ims-db2-mq/cbl/COPAUS1C.cbl",
+      "kind": "online",
+      "loc": 461,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "COCOM01Y",
+        "COPAU01",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COPAUS2C",
+      "path": "app-authorization-ims-db2-mq/cbl/COPAUS2C.cbl",
+      "kind": "online",
+      "loc": 201,
+      "copybooks": [
+        "CIPAUDTY"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": true,
+      "mq": false
+    },
+    {
+      "id": "DBUNLDGS",
+      "path": "app-authorization-ims-db2-mq/cbl/DBUNLDGS.CBL",
+      "kind": "batch",
+      "loc": 198,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "IMSFUNCS",
+        "PADFLPCB",
+        "PASFLPCB",
+        "PAUTBPCB"
+      ],
+      "files": [],
+      "calls": [
+        "CBLTDLI"
+      ],
+      "dynamic_calls": [
+        "FAILED"
+      ],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "PAUDBLOD",
+      "path": "app-authorization-ims-db2-mq/cbl/PAUDBLOD.CBL",
+      "kind": "batch",
+      "loc": 251,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "IMSFUNCS",
+        "PAUTBPCB"
+      ],
+      "files": [
+        {
+          "dd": "INFILE1",
+          "file": "INFILE1",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": "INPUT"
+        },
+        {
+          "dd": "INFILE2",
+          "file": "INFILE2",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": "INPUT"
+        }
+      ],
+      "calls": [
+        "CBLTDLI"
+      ],
+      "dynamic_calls": [
+        "FAIL",
+        "THRU",
+        "TO"
+      ],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "PAUDBUNL",
+      "path": "app-authorization-ims-db2-mq/cbl/PAUDBUNL.CBL",
+      "kind": "batch",
+      "loc": 207,
+      "copybooks": [
+        "CIPAUDTY",
+        "CIPAUSMY",
+        "IMSFUNCS",
+        "PAUTBPCB"
+      ],
+      "files": [
+        {
+          "dd": "OUTFIL1",
+          "file": "OPFILE1",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": "OUTPUT"
+        },
+        {
+          "dd": "OUTFIL2",
+          "file": "OPFILE2",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": "OUTPUT"
+        }
+      ],
+      "calls": [
+        "CBLTDLI"
+      ],
+      "dynamic_calls": [
+        "FAILED"
+      ],
+      "uses_ims": true,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COBTUPDT",
+      "path": "app-transaction-type-db2/cbl/COBTUPDT.cbl",
+      "kind": "batch",
+      "loc": 177,
+      "copybooks": [],
+      "files": [
+        {
+          "dd": "INPFILE",
+          "file": "TR-RECORD",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": "INPUT"
+        }
+      ],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": true,
+      "mq": false
+    },
+    {
+      "id": "COTRTLIC",
+      "path": "app-transaction-type-db2/cbl/COTRTLIC.cbl",
+      "kind": "online",
+      "loc": 1597,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRTLI",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": true,
+      "mq": false
+    },
+    {
+      "id": "COTRTUPC",
+      "path": "app-transaction-type-db2/cbl/COTRTUPC.cbl",
+      "kind": "online",
+      "loc": 1241,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRTUP",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSETATY",
+        "CSUSR01Y",
+        "CVCRD01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": true,
+      "mq": false
+    },
+    {
+      "id": "COACCT01",
+      "path": "app-vsam-mq/cbl/COACCT01.cbl",
+      "kind": "online",
+      "loc": 500,
+      "copybooks": [
+        "CMQGMOV",
+        "CMQMDV",
+        "CMQODV",
+        "CMQPMOV",
+        "CMQTML",
+        "CMQV",
+        "CVACT01Y",
+        "PERFORM",
+        "REPLACING"
+      ],
+      "files": [],
+      "calls": [
+        "MQCLOSE",
+        "MQGET",
+        "MQOPEN",
+        "MQPUT"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": true
+    },
+    {
+      "id": "CODATE01",
+      "path": "app-vsam-mq/cbl/CODATE01.cbl",
+      "kind": "online",
+      "loc": 409,
+      "copybooks": [
+        "CMQGMOV",
+        "CMQMDV",
+        "CMQODV",
+        "CMQPMOV",
+        "CMQTML",
+        "CMQV",
+        "PERFORM",
+        "REPLACING"
+      ],
+      "files": [],
+      "calls": [
+        "MQCLOSE",
+        "MQGET",
+        "MQOPEN",
+        "MQPUT"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": true
+    },
+    {
+      "id": "CBACT01C",
+      "path": "cbl/CBACT01C.cbl",
+      "kind": "batch",
+      "loc": 358,
+      "copybooks": [
+        "CODATECN",
+        "CVACT01Y"
+      ],
+      "files": [
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "OUTFILE",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "ARRYFILE",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "VBRCFILE",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD",
+        "COBDATFT"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBACT02C",
+      "path": "cbl/CBACT02C.cbl",
+      "kind": "batch",
+      "loc": 129,
+      "copybooks": [
+        "CVACT02Y"
+      ],
+      "files": [
+        {
+          "dd": "CARDFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBACT03C",
+      "path": "cbl/CBACT03C.cbl",
+      "kind": "batch",
+      "loc": 130,
+      "copybooks": [
+        "CVACT03Y"
+      ],
+      "files": [
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBACT04C",
+      "path": "cbl/CBACT04C.cbl",
+      "kind": "batch",
+      "loc": 552,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA01Y",
+        "CVTRA02Y",
+        "CVTRA05Y"
+      ],
+      "files": [
+        {
+          "dd": "TCATBALF",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "I-O"
+          ]
+        },
+        {
+          "dd": "DISCGRP",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANSACT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBCUS01C",
+      "path": "cbl/CBCUS01C.cbl",
+      "kind": "batch",
+      "loc": 130,
+      "copybooks": [
+        "CVCUS01Y"
+      ],
+      "files": [
+        {
+          "dd": "CUSTFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBEXPORT",
+      "path": "cbl/CBEXPORT.cbl",
+      "kind": "batch",
+      "loc": 396,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVEXPORT",
+        "CVTRA05Y"
+      ],
+      "files": [
+        {
+          "dd": "CUSTFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANSACT",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CARDFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "EXPFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBIMPORT",
+      "path": "cbl/CBIMPORT.cbl",
+      "kind": "batch",
+      "loc": 337,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVEXPORT",
+        "CVTRA05Y"
+      ],
+      "files": [
+        {
+          "dd": "EXPFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CUSTOUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "ACCTOUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "XREFOUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "TRNXOUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "CARDOUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "ERROUT",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBSTM03A",
+      "path": "cbl/CBSTM03A.CBL",
+      "kind": "batch",
+      "loc": 784,
+      "copybooks": [
+        "COSTM01",
+        "CUSTREC",
+        "CVACT01Y",
+        "CVACT03Y"
+      ],
+      "files": [
+        {
+          "dd": "STMTFILE",
+          "org": "SEQUENTIAL",
+          "access": null,
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "HTMLFILE",
+          "org": "SEQUENTIAL",
+          "access": null,
+          "mode": [
+            "OUTPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CBSTM03B",
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBSTM03B",
+      "path": "cbl/CBSTM03B.CBL",
+      "kind": "batch",
+      "loc": 162,
+      "copybooks": [],
+      "files": [
+        {
+          "dd": "TRNXFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CUSTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBTRN01C",
+      "path": "cbl/CBTRN01C.cbl",
+      "kind": "batch",
+      "loc": 415,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCUS01Y",
+        "CVTRA05Y",
+        "CVTRA06Y"
+      ],
+      "files": [
+        {
+          "dd": "DALYTRAN",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CUSTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CARDFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBTRN02C",
+      "path": "cbl/CBTRN02C.cbl",
+      "kind": "batch",
+      "loc": 619,
+      "copybooks": [
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA01Y",
+        "CVTRA05Y",
+        "CVTRA06Y"
+      ],
+      "files": [
+        {
+          "dd": "DALYTRAN",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "XREFFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "DALYREJS",
+          "org": "SEQUENTIAL",
+          "access": "SEQUENTIAL",
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "ACCTFILE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "I-O"
+          ]
+        },
+        {
+          "dd": "TCATBALF",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "I-O"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CBTRN03C",
+      "path": "cbl/CBTRN03C.cbl",
+      "kind": "batch",
+      "loc": 545,
+      "copybooks": [
+        "CVACT03Y",
+        "CVTRA03Y",
+        "CVTRA04Y",
+        "CVTRA05Y",
+        "CVTRA07Y"
+      ],
+      "files": [
+        {
+          "dd": "TRANFILE",
+          "org": "SEQUENTIAL",
+          "access": null,
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "CARDXREF",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANTYPE",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANCATG",
+          "org": "INDEXED",
+          "access": "RANDOM",
+          "mode": [
+            "INPUT"
+          ]
+        },
+        {
+          "dd": "TRANREPT",
+          "org": "SEQUENTIAL",
+          "access": null,
+          "mode": [
+            "OUTPUT"
+          ]
+        },
+        {
+          "dd": "DATEPARM",
+          "org": "SEQUENTIAL",
+          "access": null,
+          "mode": [
+            "INPUT"
+          ]
+        }
+      ],
+      "calls": [
+        "CEE3ABD"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COACTUPC",
+      "path": "cbl/COACTUPC.cbl",
+      "kind": "online",
+      "loc": 3368,
+      "copybooks": [
+        "COACTUP",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSLKPCDY",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSETATY",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CSUTLDPY",
+        "CSUTLDWY",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COACTVWC",
+      "path": "cbl/COACTVWC.cbl",
+      "kind": "online",
+      "loc": 703,
+      "copybooks": [
+        "COACTVW",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT01Y",
+        "CVACT02Y",
+        "CVACT03Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COADM01C",
+      "path": "cbl/COADM01C.cbl",
+      "kind": "online",
+      "loc": 189,
+      "copybooks": [
+        "COADM01",
+        "COADM02Y",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COBIL00C",
+      "path": "cbl/COBIL00C.cbl",
+      "kind": "online",
+      "loc": 420,
+      "copybooks": [
+        "COBIL00",
+        "COCOM01Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COBSWAIT",
+      "path": "cbl/COBSWAIT.cbl",
+      "kind": "batch",
+      "loc": 13,
+      "copybooks": [],
+      "files": [],
+      "calls": [
+        "MVSWAIT"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COCRDLIC",
+      "path": "cbl/COCRDLIC.cbl",
+      "kind": "online",
+      "loc": 1093,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDLI",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COCRDSLC",
+      "path": "cbl/COCRDSLC.cbl",
+      "kind": "online",
+      "loc": 642,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDSL",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COCRDUPC",
+      "path": "cbl/COCRDUPC.cbl",
+      "kind": "online",
+      "loc": 1194,
+      "copybooks": [
+        "COCOM01Y",
+        "COCRDUP",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSMSG02Y",
+        "CSSTRPFY",
+        "CSUSR01Y",
+        "CVACT02Y",
+        "CVCRD01Y",
+        "CVCUS01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COMEN01C",
+      "path": "cbl/COMEN01C.cbl",
+      "kind": "online",
+      "loc": 213,
+      "copybooks": [
+        "COCOM01Y",
+        "COMEN01",
+        "COMEN02Y",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CORPT00C",
+      "path": "cbl/CORPT00C.cbl",
+      "kind": "online",
+      "loc": 498,
+      "copybooks": [
+        "COCOM01Y",
+        "CORPT00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COSGN00C",
+      "path": "cbl/COSGN00C.cbl",
+      "kind": "online",
+      "loc": 172,
+      "copybooks": [
+        "COCOM01Y",
+        "COSGN00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COTRN00C",
+      "path": "cbl/COTRN00C.cbl",
+      "kind": "online",
+      "loc": 529,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN00",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COTRN01C",
+      "path": "cbl/COTRN01C.cbl",
+      "kind": "online",
+      "loc": 231,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN01",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COTRN02C",
+      "path": "cbl/COTRN02C.cbl",
+      "kind": "online",
+      "loc": 614,
+      "copybooks": [
+        "COCOM01Y",
+        "COTRN02",
+        "COTTL01Y",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CVACT01Y",
+        "CVACT03Y",
+        "CVTRA05Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [
+        "CSUTLDTC"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COUSR00C",
+      "path": "cbl/COUSR00C.cbl",
+      "kind": "online",
+      "loc": 531,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR00",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COUSR01C",
+      "path": "cbl/COUSR01C.cbl",
+      "kind": "online",
+      "loc": 198,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR01",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COUSR02C",
+      "path": "cbl/COUSR02C.cbl",
+      "kind": "online",
+      "loc": 303,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR02",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "COUSR03C",
+      "path": "cbl/COUSR03C.cbl",
+      "kind": "online",
+      "loc": 251,
+      "copybooks": [
+        "COCOM01Y",
+        "COTTL01Y",
+        "COUSR03",
+        "CSDAT01Y",
+        "CSMSG01Y",
+        "CSUSR01Y",
+        "DFHAID",
+        "DFHBMSCA"
+      ],
+      "files": [],
+      "calls": [],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    },
+    {
+      "id": "CSUTLDTC",
+      "path": "cbl/CSUTLDTC.cbl",
+      "kind": "batch",
+      "loc": 114,
+      "copybooks": [],
+      "files": [],
+      "calls": [
+        "CEEDAYS"
+      ],
+      "dynamic_calls": [],
+      "uses_ims": false,
+      "uses_sql": false,
+      "mq": false
+    }
+  ],
+  "jobs": [
+    {
+      "id": "CBPAUP0J",
+      "path": "app-authorization-ims-db2-mq/jcl/CBPAUP0J.jcl",
+      "steps": [
+        {
+          "step": "STEP01",
+          "pgm": "DFSRRC00",
+          "dds": {
+            "STEPLIB": "XXXXXXXX.PROD.LOADLIB",
+            "DFSRESLB": "IMS.SDFSRESL",
+            "PROCLIB": "IMS.PROCLIB",
+            "DFSSEL": "IMS.SDFSRESL",
+            "IMS": "IMS.DBDLIB",
+            "SYSIN": null,
+            "SYSOUX": null,
+            "SYSOUT": null,
+            "SYSABOUT": null,
+            "ABENDAID": null,
+            "IEFRDER": null,
+            "IMSLOGR": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "IMSERR": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DBPAUTP0",
+      "path": "app-authorization-ims-db2-mq/jcl/DBPAUTP0.jcl",
+      "steps": [
+        {
+          "step": "STEPDEL",
+          "pgm": "IEFBR14",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSUT1": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0"
+          }
+        },
+        {
+          "step": "UNLOAD",
+          "pgm": "DFSRRC00",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "DFSRESLB": "OEMA.IMS.IMSP.SDFSRESL",
+            "IMS": "OEM.IMS.IMSP.DBDLIB",
+            "SYSPRINT": null,
+            "DFSURGU1": "AWS.M2.CARDDEMO.IMSDATA.DBPAUTP0",
+            "DDPAUTP0": "OEM.IMS.IMSP.PAUTHDB",
+            "DDPAUTX0": "OEM.IMS.IMSP.PAUTHDBX",
+            "DFSVSAMP": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "DFSCTL": null,
+            "SYSUDUMP": null,
+            "RECON1": "OEM.IMS.IMSP.RECON1",
+            "RECON2": "OEM.IMS.IMSP.RECON2",
+            "RECON3": "OEM.IMS.IMSP.RECON3",
+            "DFSWRK01": null,
+            "DFSSRT01": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "LOADPADB",
+      "path": "app-authorization-ims-db2-mq/jcl/LOADPADB.JCL",
+      "steps": [
+        {
+          "step": "STEP01",
+          "pgm": "DFSRRC00",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "DFSRESLB": "OEMA.IMS.IMSP.SDFSRESL",
+            "IMS": "OEM.IMS.IMSP.DBDLIB",
+            "INFILE1": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "INFILE2": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+            "DFSVSAMP": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "IMSLOGR": null,
+            "IEFRDER": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "IMSERR": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "UNLDGSAM",
+      "path": "app-authorization-ims-db2-mq/jcl/UNLDGSAM.JCL",
+      "steps": [
+        {
+          "step": "STEP01",
+          "pgm": "DFSRRC00",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "DFSRESLB": "OEMA.IMS.IMSP.SDFSRESL",
+            "IMS": "OEM.IMS.IMSP.DBDLIB",
+            "PASFILOP": "AWS.M2.CARDDEMO.PAUTDB.ROOT.GSAM",
+            "PADFILOP": "AWS.M2.CARDDEMO.PAUTDB.CHILD.GSAM",
+            "DDPAUTP0": "OEM.IMS.IMSP.PAUTHDB",
+            "DDPAUTX0": "OEM.IMS.IMSP.PAUTHDBX",
+            "DFSVSAMP": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "IMSLOGR": null,
+            "IEFRDER": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "IMSERR": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "UNLDPADB",
+      "path": "app-authorization-ims-db2-mq/jcl/UNLDPADB.JCL",
+      "steps": [
+        {
+          "step": "STEP0",
+          "pgm": "IEFBR14",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSOUT": null,
+            "SYSDUMP": null,
+            "DD1": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "DD2": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO"
+          }
+        },
+        {
+          "step": "STEP01",
+          "pgm": "DFSRRC00",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "DFSRESLB": "OEMA.IMS.IMSP.SDFSRESL",
+            "IMS": "OEM.IMS.IMSP.DBDLIB",
+            "OUTFIL1": "AWS.M2.CARDDEMO.PAUTDB.ROOT.FILEO",
+            "OUTFIL2": "AWS.M2.CARDDEMO.PAUTDB.CHILD.FILEO",
+            "DDPAUTP0": "OEM.IMS.IMSP.PAUTHDB",
+            "DDPAUTX0": "OEM.IMS.IMSP.PAUTHDBX",
+            "DFSVSAMP": "OEMPP.IMS.V15R01MB.PROCLIB(DFSVSMDB)",
+            "IMSLOGR": null,
+            "IEFRDER": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "IMSERR": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CREADB21",
+      "path": "app-transaction-type-db2/jcl/CREADB21.jcl",
+      "steps": [
+        {
+          "step": "FREEPLN",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSPRINT": null,
+            "SYSTSPRT": null,
+            "SYSUDUMP": null,
+            "SYSTSIN": "&LBNM..CNTL(DB2FREE)"
+          }
+        },
+        {
+          "step": "CRCRDDB",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSTSPRT": null,
+            "SYSUDUMP": null,
+            "SYSPRINT": null,
+            "SYSTSIN": "&LBNM..CNTL(DB2TIAD1)",
+            "SYSIN": "&LBNM..CNTL(DB2CREAT)"
+          }
+        },
+        {
+          "step": "LDTTYPE",
+          "pgm": "IEFBR14",
+          "dds": {}
+        },
+        {
+          "step": "RUNTEP2",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSTSPRT": null,
+            "SYSUDUMP": null,
+            "SYSPRINT": null,
+            "SYSTSIN": "&LBNM..CNTL(DB2TEP41)",
+            "SYSIN": "&LBNM..CNTL(DB2LTTYP)"
+          }
+        },
+        {
+          "step": "LDTCCAT",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSTSPRT": null,
+            "SYSUDUMP": null,
+            "SYSPRINT": null,
+            "SYSTSIN": "&LBNM..CNTL(DB2TEP41)",
+            "SYSIN": "&LBNM..CNTL(DB2LTCAT)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "MNTTRDB2",
+      "path": "app-transaction-type-db2/jcl/MNTTRDB2.jcl",
+      "steps": [
+        {
+          "step": "STEP1",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "DBRMLIB": "AWS.M2.CARDDEMO.DBRMLIB",
+            "SYSTSPRT": null,
+            "INPFILE": "INPFILE",
+            "SYSTSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANEXTR",
+      "path": "app-transaction-type-db2/jcl/TRANEXTR.jcl",
+      "steps": [
+        {
+          "step": "STEP10",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "&HLQ..TRANTYPE.PS",
+            "SYSUT2": "&HLQ..TRANTYPE.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP20",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "&HLQ..TRANCATG.PS",
+            "SYSUT2": "&HLQ..TRANCATG.PS.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP30",
+          "pgm": "IEFBR14",
+          "dds": {
+            "DD01": "&HLQ..TRANTYPE.PS",
+            "DD02": "&HLQ..TRANCATG.PS"
+          }
+        },
+        {
+          "step": "STEP40",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSTSPRT": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "SYSPUNCH": null,
+            "SYSREC00": "&HLQ..TRANTYPE.PS",
+            "SYSIN": null,
+            "SYSTSIN": null
+          }
+        },
+        {
+          "step": "STEP50",
+          "pgm": "IKJEFT01",
+          "dds": {
+            "STEPLIB": "OEMA.DB2.VERSIONA.SDSNLOAD",
+            "SYSTSPRT": null,
+            "SYSPRINT": null,
+            "SYSUDUMP": null,
+            "SYSPUNCH": null,
+            "SYSREC00": "&HLQ..TRANCATG.PS",
+            "SYSIN": null,
+            "SYSTSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ACCTFILE",
+      "path": "jcl/ACCTFILE.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "ACCTDATA": "AWS.M2.CARDDEMO.ACCTDATA.PS",
+            "ACCTVSAM": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CARDFILE",
+      "path": "jcl/CARDFILE.jcl",
+      "steps": [
+        {
+          "step": "CLCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "CARDDATA": "AWS.M2.CARDDEMO.CARDDATA.PS",
+            "CARDVSAM": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP40",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP50",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP60",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "OPCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CBADMCDJ",
+      "path": "jcl/CBADMCDJ.jcl",
+      "steps": [
+        {
+          "step": "STEP1",
+          "pgm": "DFHCSDUP",
+          "dds": {
+            "STEPLIB": "OEM.CICSTS.V05R06M0.CICS.SDFHLOAD",
+            "DFHCSD": "OEM.CICSTS.DFHCSD",
+            "OUTDD": null,
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CBEXPORT",
+      "path": "jcl/CBEXPORT.jcl",
+      "steps": [
+        {
+          "step": "STEP01",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP02",
+          "pgm": "CBEXPORT",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "CUSTFILE": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "ACCTFILE": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "XREFFILE": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "TRANSACT": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "CARDFILE": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "EXPFILE": "AWS.M2.CARDDEMO.EXPORT.DATA",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CBIMPORT",
+      "path": "jcl/CBIMPORT.jcl",
+      "steps": [
+        {
+          "step": "STEP01",
+          "pgm": "CBIMPORT",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "EXPFILE": "AWS.M2.CARDDEMO.EXPORT.DATA",
+            "CUSTOUT": "AWS.M2.CARDDEMO.CUSTDATA.IMPORT",
+            "ACCTOUT": "AWS.M2.CARDDEMO.ACCTDATA.IMPORT",
+            "XREFOUT": "AWS.M2.CARDDEMO.CARDXREF.IMPORT",
+            "TRNXOUT": "AWS.M2.CARDDEMO.TRANSACT.IMPORT",
+            "ERROUT": "AWS.M2.CARDDEMO.IMPORT.ERRORS",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CLOSEFIL",
+      "path": "jcl/CLOSEFIL.jcl",
+      "steps": [
+        {
+          "step": "CLCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "COMBTRAN",
+      "path": "jcl/COMBTRAN.jcl",
+      "steps": [
+        {
+          "step": "STEP05R",
+          "pgm": "SORT",
+          "dds": {
+            "SORTIN": "AWS.M2.CARDDEMO.SYSTRAN(0)",
+            "SYMNAMES": null,
+            "SYSIN": null,
+            "SYSOUT": null,
+            "SORTOUT": "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)"
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "TRANSACT": "AWS.M2.CARDDEMO.TRANSACT.COMBINED(+1)",
+            "TRANVSAM": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "CREASTMT",
+      "path": "jcl/CREASTMT.JCL",
+      "steps": [
+        {
+          "step": "DELDEF01",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP010",
+          "pgm": "SORT",
+          "dds": {
+            "SORTIN": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "SYSPRINT": null,
+            "SYSOUT": null,
+            "SORTOUT": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP020",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "INFILE": "AWS.M2.CARDDEMO.TRXFL.SEQ",
+            "OUTFILE": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP030",
+          "pgm": "IEFBR14",
+          "dds": {
+            "HTMLFILE": "AWS.M2.CARDDEMO.STATEMNT.HTML",
+            "STMTFILE": "AWS.M2.CARDDEMO.STATEMNT.PS"
+          }
+        },
+        {
+          "step": "STEP040",
+          "pgm": "CBSTM03A",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "SYSPRINT": null,
+            "SYSOUT": null,
+            "TRNXFILE": "AWS.M2.CARDDEMO.TRXFL.VSAM.KSDS",
+            "XREFFILE": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "ACCTFILE": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "CUSTFILE": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "STMTFILE": "AWS.M2.CARDDEMO.STATEMNT.PS",
+            "HTMLFILE": "AWS.M2.CARDDEMO.STATEMNT.HTML"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CUSTFILE",
+      "path": "jcl/CUSTFILE.jcl",
+      "steps": [
+        {
+          "step": "CLCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "CUSTDATA": "AWS.M2.CARDDEMO.CUSTDATA.PS",
+            "CUSTVSAM": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "OPCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DALYREJS",
+      "path": "jcl/DALYREJS.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEFCUST",
+      "path": "jcl/DEFCUST.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEFGDGB",
+      "path": "jcl/DEFGDGB.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DEFGDGD",
+      "path": "jcl/DEFGDGD.jcl",
+      "steps": [
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP20",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+            "SYSUT2": "AWS.M2.CARDDEMO.TRANTYPE.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP30",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP40",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "AWS.M2.CARDDEMO.TRANCATG.PS",
+            "SYSUT2": "AWS.M2.CARDDEMO.TRANCATG.PS.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP50",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP60",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "AWS.M2.CARDDEMO.DISCGRP.PS",
+            "SYSUT2": "AWS.M2.CARDDEMO.DISCGRP.BKUP(+1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "DISCGRP",
+      "path": "jcl/DISCGRP.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "DISCGRP": "AWS.M2.CARDDEMO.DISCGRP.PS",
+            "DISCVSAM": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "DUSRSECJ",
+      "path": "jcl/DUSRSECJ.jcl",
+      "steps": [
+        {
+          "step": "PREDEL",
+          "pgm": "IEFBR14",
+          "dds": {
+            "DD01": "AWS.M2.CARDDEMO.USRSEC.PS"
+          }
+        },
+        {
+          "step": "STEP01",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSUT1": null,
+            "SYSUT2": "AWS.M2.CARDDEMO.USRSEC.PS",
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP02",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP03",
+          "pgm": "IDCAMS",
+          "dds": {
+            "IN": "AWS.M2.CARDDEMO.USRSEC.PS",
+            "OUT": "AWS.M2.CARDDEMO.USRSEC.VSAM.KSDS",
+            "SYSOUT": null,
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "ESDSRRDS",
+      "path": "jcl/ESDSRRDS.jcl",
+      "steps": [
+        {
+          "step": "PREDEL",
+          "pgm": "IEFBR14",
+          "dds": {
+            "DD01": "AWS.M2.CARDDEMO.ESDSRRDS.PS"
+          }
+        },
+        {
+          "step": "STEP01",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSUT1": null,
+            "SYSUT2": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP02",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP03",
+          "pgm": "IDCAMS",
+          "dds": {
+            "IN": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "OUT": "AWS.M2.CARDDEMO.USRSEC.VSAM.ESDS",
+            "SYSOUT": null,
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP04",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "IN": "AWS.M2.CARDDEMO.ESDSRRDS.PS",
+            "OUT": "AWS.M2.CARDDEMO.USRSEC.VSAM.RRDS",
+            "SYSOUT": null,
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "FTPJCL",
+      "path": "jcl/FTPJCL.JCL",
+      "steps": [
+        {
+          "step": "STEP1",
+          "pgm": "FTP",
+          "dds": {
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "INTCALC",
+      "path": "jcl/INTCALC.jcl",
+      "steps": [
+        {
+          "step": "STEP15",
+          "pgm": "CBACT04C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "SYSPRINT": null,
+            "SYSOUT": null,
+            "TCATBALF": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "XREFFILE": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "XREFFIL1": "AWS.M2.CARDDEMO.CARDXREF.VSAM.AIX.PATH",
+            "ACCTFILE": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "DISCGRP": "AWS.M2.CARDDEMO.DISCGRP.VSAM.KSDS",
+            "TRANSACT": "AWS.M2.CARDDEMO.SYSTRAN(+1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "INTRDRJ1",
+      "path": "jcl/INTRDRJ1.JCL",
+      "steps": [
+        {
+          "step": "IDCAMS",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "IN": "AWS.M2.CARDEMO.FTP.TEST",
+            "OUT": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP01",
+          "pgm": "IEBGENER",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null,
+            "SYSUT1": "AWS.M2.CARDDEMO.JCL(INTRDRJ2)",
+            "SYSUT2": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "INTRDRJ2",
+      "path": "jcl/INTRDRJ2.JCL",
+      "steps": [
+        {
+          "step": "IDCAMS",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "IN": "AWS.M2.CARDEMO.FTP.TEST.BKUP",
+            "OUT": "AWS.M2.CARDEMO.FTP.TEST.BKUP.INTRDR",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "OPENFIL",
+      "path": "jcl/OPENFIL.jcl",
+      "steps": [
+        {
+          "step": "OPCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "POSTTRAN",
+      "path": "jcl/POSTTRAN.jcl",
+      "steps": [
+        {
+          "step": "STEP15",
+          "pgm": "CBTRN02C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "SYSPRINT": null,
+            "SYSOUT": null,
+            "TRANFILE": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "DALYTRAN": "AWS.M2.CARDDEMO.DALYTRAN.PS",
+            "XREFFILE": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "DALYREJS": "AWS.M2.CARDDEMO.DALYREJS(+1)",
+            "ACCTFILE": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "TCATBALF": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS"
+          }
+        }
+      ]
+    },
+    {
+      "id": "PRTCATBL",
+      "path": "jcl/PRTCATBL.jcl",
+      "steps": [
+        {
+          "step": "DELDEF",
+          "pgm": "IEFBR14",
+          "dds": {
+            "THEFILE": "AWS.M2.CARDDEMO.TCATBALF.REPT"
+          }
+        },
+        {
+          "step": "STEP05R",
+          "pgm": "REPROC",
+          "dds": {
+            "THEFILE": "AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP10R",
+          "pgm": "SORT",
+          "dds": {
+            "SORTIN": "AWS.M2.CARDDEMO.TCATBALF.BKUP(+1)",
+            "SYMNAMES": null,
+            "SYSIN": null,
+            "SYSOUT": null,
+            "SORTOUT": "AWS.M2.CARDDEMO.TCATBALF.REPT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "READACCT",
+      "path": "jcl/READACCT.jcl",
+      "steps": [
+        {
+          "step": "PREDEL",
+          "pgm": "IEFBR14",
+          "dds": {
+            "DD01": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+            "DD02": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+            "DD03": "AWS.M2.CARDDEMO.ACCTDATA.VBPS"
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "CBACT01C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "ACCTFILE": "AWS.M2.CARDDEMO.ACCTDATA.VSAM.KSDS",
+            "OUTFILE": "AWS.M2.CARDDEMO.ACCTDATA.PSCOMP",
+            "ARRYFILE": "AWS.M2.CARDDEMO.ACCTDATA.ARRYPS",
+            "VBRCFILE": "AWS.M2.CARDDEMO.ACCTDATA.VBPS",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "READCARD",
+      "path": "jcl/READCARD.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "CBACT02C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "CARDFILE": "AWS.M2.CARDDEMO.CARDDATA.VSAM.KSDS",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "READCUST",
+      "path": "jcl/READCUST.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "CBCUS01C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "CUSTFILE": "AWS.M2.CARDDEMO.CUSTDATA.VSAM.KSDS",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "READXREF",
+      "path": "jcl/READXREF.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "CBACT03C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "XREFFILE": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "SYSOUT": null,
+            "SYSPRINT": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "REPTFILE",
+      "path": "jcl/REPTFILE.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TCATBALF",
+      "path": "jcl/TCATBALF.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "TCATBAL": "AWS.M2.CARDDEMO.TCATBALF.PS",
+            "TCATBALV": "AWS.M2.CARDDEMO.TCATBALF.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANBKP",
+      "path": "jcl/TRANBKP.jcl",
+      "steps": [
+        {
+          "step": "STEP05R",
+          "pgm": "REPROC",
+          "dds": {
+            "SYSIN": "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANCATG",
+      "path": "jcl/TRANCATG.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "TRANCATG": "AWS.M2.CARDDEMO.TRANCATG.PS",
+            "TCATVSAM": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANFILE",
+      "path": "jcl/TRANFILE.jcl",
+      "steps": [
+        {
+          "step": "CLCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        },
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "TRANSACT": "AWS.M2.CARDDEMO.DALYTRAN.PS.INIT",
+            "TRANVSAM": "AWS.M2.CARDDEMO.TRANSACT.VSAM.KSDS",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP20",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP25",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP30",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "OPCIFIL",
+          "pgm": "SDSF",
+          "dds": {
+            "ISFOUT": null,
+            "CMDOUT": null,
+            "ISFIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANIDX",
+      "path": "jcl/TRANIDX.jcl",
+      "steps": [
+        {
+          "step": "STEP20",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP25",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP30",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANREPT",
+      "path": "jcl/TRANREPT.jcl",
+      "steps": [
+        {
+          "step": "STEP05R",
+          "pgm": "REPROC",
+          "dds": {
+            "SYSIN": "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)"
+          }
+        },
+        {
+          "step": "STEP05R",
+          "pgm": "SORT",
+          "dds": {
+            "SORTIN": "AWS.M2.CARDDEMO.TRANSACT.BKUP(+1)",
+            "SYMNAMES": null,
+            "SYSIN": null,
+            "SYSOUT": null,
+            "SORTOUT": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)"
+          }
+        },
+        {
+          "step": "STEP10R",
+          "pgm": "CBTRN03C",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "SYSOUT": null,
+            "SYSPRINT": null,
+            "TRANFILE": "AWS.M2.CARDDEMO.TRANSACT.DALY(+1)",
+            "CARDXREF": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "TRANTYPE": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+            "TRANCATG": "AWS.M2.CARDDEMO.TRANCATG.VSAM.KSDS",
+            "DATEPARM": "AWS.M2.CARDDEMO.DATEPARM",
+            "TRANREPT": "AWS.M2.CARDDEMO.TRANREPT(+1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "TRANTYPE",
+      "path": "jcl/TRANTYPE.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "TRANTYPE": "AWS.M2.CARDDEMO.TRANTYPE.PS",
+            "TTYPVSAM": "AWS.M2.CARDDEMO.TRANTYPE.VSAM.KSDS",
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "TXT2PDF1",
+      "path": "jcl/TXT2PDF1.JCL",
+      "steps": [
+        {
+          "step": "TXT2PDF",
+          "pgm": "IKJEFT1B",
+          "dds": {
+            "STEPLIB": "AWS.M2.LBD.TXT2PDF.LOAD",
+            "SYSEXEC": "AWS.M2.LBD.TXT2PDF.EXEC",
+            "INDD": "AWS.M2.CARDDEMO.STATEMNT.PS",
+            "SYSPRINT": null,
+            "SYSTSPRT": null,
+            "SYSTSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "WAITSTEP",
+      "path": "jcl/WAITSTEP.jcl",
+      "steps": [
+        {
+          "step": "WAIT",
+          "pgm": "COBSWAIT",
+          "dds": {
+            "STEPLIB": "AWS.M2.CARDDEMO.LOADLIB",
+            "SYSOUT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "XREFFILE",
+      "path": "jcl/XREFFILE.jcl",
+      "steps": [
+        {
+          "step": "STEP05",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP10",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP15",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "XREFDATA": "AWS.M2.CARDDEMO.CARDXREF.PS",
+            "XREFVSAM": "AWS.M2.CARDDEMO.CARDXREF.VSAM.KSDS",
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP20",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP25",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        },
+        {
+          "step": "STEP30",
+          "pgm": "IDCAMS",
+          "dds": {
+            "SYSPRINT": null,
+            "SYSIN": null
+          }
+        }
+      ]
+    }
+  ],
+  "copybooks": [
+    {
+      "id": "COPAU00",
+      "path": "app-authorization-ims-db2-mq/cpy-bms/COPAU00.cpy",
+      "record_length": 1064
+    },
+    {
+      "id": "COPAU01",
+      "path": "app-authorization-ims-db2-mq/cpy-bms/COPAU01.cpy",
+      "record_length": 602
+    },
+    {
+      "id": "CCPAUERY",
+      "path": "app-authorization-ims-db2-mq/cpy/CCPAUERY.cpy",
+      "record_length": 122
+    },
+    {
+      "id": "CCPAURLY",
+      "path": "app-authorization-ims-db2-mq/cpy/CCPAURLY.cpy",
+      "record_length": 57
+    },
+    {
+      "id": "CCPAURQY",
+      "path": "app-authorization-ims-db2-mq/cpy/CCPAURQY.cpy",
+      "record_length": 153
+    },
+    {
+      "id": "CIPAUDTY",
+      "path": "app-authorization-ims-db2-mq/cpy/CIPAUDTY.cpy",
+      "record_length": 200
+    },
+    {
+      "id": "CIPAUSMY",
+      "path": "app-authorization-ims-db2-mq/cpy/CIPAUSMY.cpy",
+      "record_length": 100
+    },
+    {
+      "id": "IMSFUNCS",
+      "path": "app-authorization-ims-db2-mq/cpy/IMSFUNCS.cpy",
+      "record_length": 40
+    },
+    {
+      "id": "PADFLPCB",
+      "path": "app-authorization-ims-db2-mq/cpy/PADFLPCB.CPY",
+      "record_length": 291
+    },
+    {
+      "id": "PASFLPCB",
+      "path": "app-authorization-ims-db2-mq/cpy/PASFLPCB.CPY",
+      "record_length": 136
+    },
+    {
+      "id": "PAUTBPCB",
+      "path": "app-authorization-ims-db2-mq/cpy/PAUTBPCB.CPY",
+      "record_length": 291
+    },
+    {
+      "id": "COTRTLI",
+      "path": "app-transaction-type-db2/cpy-bms/COTRTLI.cpy",
+      "record_length": 1044
+    },
+    {
+      "id": "COTRTUP",
+      "path": "app-transaction-type-db2/cpy-bms/COTRTUP.cpy",
+      "record_length": 454
+    },
+    {
+      "id": "CSDB2RPY",
+      "path": "app-transaction-type-db2/cpy/CSDB2RPY.cpy",
+      "record_length": null
+    },
+    {
+      "id": "CSDB2RWY",
+      "path": "app-transaction-type-db2/cpy/CSDB2RWY.cpy",
+      "record_length": 97
+    },
+    {
+      "id": "COACTUP",
+      "path": "cpy-bms/COACTUP.CPY",
+      "record_length": 1095
+    },
+    {
+      "id": "COACTVW",
+      "path": "cpy-bms/COACTVW.CPY",
+      "record_length": 955
+    },
+    {
+      "id": "COADM01",
+      "path": "cpy-bms/COADM01.CPY",
+      "record_length": 820
+    },
+    {
+      "id": "COBIL00",
+      "path": "cpy-bms/COBIL00.CPY",
+      "record_length": 294
+    },
+    {
+      "id": "COCRDLI",
+      "path": "cpy-bms/COCRDLI.CPY",
+      "record_length": 797
+    },
+    {
+      "id": "COCRDSL",
+      "path": "cpy-bms/COCRDSL.CPY",
+      "record_length": 504
+    },
+    {
+      "id": "COCRDUP",
+      "path": "cpy-bms/COCRDUP.CPY",
+      "record_length": 484
+    },
+    {
+      "id": "COMEN01",
+      "path": "cpy-bms/COMEN01.CPY",
+      "record_length": 820
+    },
+    {
+      "id": "CORPT00",
+      "path": "cpy-bms/CORPT00.CPY",
+      "record_length": 337
+    },
+    {
+      "id": "COSGN00",
+      "path": "cpy-bms/COSGN00.CPY",
+      "record_length": 308
+    },
+    {
+      "id": "COTRN00",
+      "path": "cpy-bms/COTRN00.CPY",
+      "record_length": 1265
+    },
+    {
+      "id": "COTRN01",
+      "path": "cpy-bms/COTRN01.CPY",
+      "record_length": 575
+    },
+    {
+      "id": "COTRN02",
+      "path": "cpy-bms/COTRN02.CPY",
+      "record_length": 555
+    },
+    {
+      "id": "COUSR00",
+      "path": "cpy-bms/COUSR00.CPY",
+      "record_length": 1127
+    },
+    {
+      "id": "COUSR01",
+      "path": "cpy-bms/COUSR01.CPY",
+      "record_length": 339
+    },
+    {
+      "id": "COUSR02",
+      "path": "cpy-bms/COUSR02.CPY",
+      "record_length": 339
+    },
+    {
+      "id": "COUSR03",
+      "path": "cpy-bms/COUSR03.CPY",
+      "record_length": 324
+    },
+    {
+      "id": "COADM02Y",
+      "path": "cpy/COADM02Y.cpy",
+      "record_length": 272
+    },
+    {
+      "id": "COCOM01Y",
+      "path": "cpy/COCOM01Y.cpy",
+      "record_length": 160
+    },
+    {
+      "id": "CODATECN",
+      "path": "cpy/CODATECN.cpy",
+      "record_length": 80
+    },
+    {
+      "id": "COMEN02Y",
+      "path": "cpy/COMEN02Y.cpy",
+      "record_length": 508
+    },
+    {
+      "id": "COSTM01",
+      "path": "cpy/COSTM01.CPY",
+      "record_length": 350
+    },
+    {
+      "id": "COTTL01Y",
+      "path": "cpy/COTTL01Y.cpy",
+      "record_length": 120
+    },
+    {
+      "id": "CSDAT01Y",
+      "path": "cpy/CSDAT01Y.cpy",
+      "record_length": 58
+    },
+    {
+      "id": "CSLKPCDY",
+      "path": "cpy/CSLKPCDY.cpy",
+      "record_length": 12
+    },
+    {
+      "id": "CSMSG01Y",
+      "path": "cpy/CSMSG01Y.cpy",
+      "record_length": 100
+    },
+    {
+      "id": "CSMSG02Y",
+      "path": "cpy/CSMSG02Y.cpy",
+      "record_length": 134
+    },
+    {
+      "id": "CSSETATY",
+      "path": "cpy/CSSETATY.cpy",
+      "record_length": null
+    },
+    {
+      "id": "CSSTRPFY",
+      "path": "cpy/CSSTRPFY.cpy",
+      "record_length": null
+    },
+    {
+      "id": "CSUSR01Y",
+      "path": "cpy/CSUSR01Y.cpy",
+      "record_length": 80
+    },
+    {
+      "id": "CSUTLDPY",
+      "path": "cpy/CSUTLDPY.cpy",
+      "record_length": null
+    },
+    {
+      "id": "CSUTLDWY",
+      "path": "cpy/CSUTLDWY.cpy",
+      "record_length": 115
+    },
+    {
+      "id": "CUSTREC",
+      "path": "cpy/CUSTREC.cpy",
+      "record_length": 500
+    },
+    {
+      "id": "CVACT01Y",
+      "path": "cpy/CVACT01Y.cpy",
+      "record_length": 300
+    },
+    {
+      "id": "CVACT02Y",
+      "path": "cpy/CVACT02Y.cpy",
+      "record_length": 150
+    },
+    {
+      "id": "CVACT03Y",
+      "path": "cpy/CVACT03Y.cpy",
+      "record_length": 50
+    },
+    {
+      "id": "CVCRD01Y",
+      "path": "cpy/CVCRD01Y.cpy",
+      "record_length": 213
+    },
+    {
+      "id": "CVCUS01Y",
+      "path": "cpy/CVCUS01Y.cpy",
+      "record_length": 500
+    },
+    {
+      "id": "CVEXPORT",
+      "path": "cpy/CVEXPORT.cpy",
+      "record_length": 500
+    },
+    {
+      "id": "CVTRA01Y",
+      "path": "cpy/CVTRA01Y.cpy",
+      "record_length": 50
+    },
+    {
+      "id": "CVTRA02Y",
+      "path": "cpy/CVTRA02Y.cpy",
+      "record_length": 50
+    },
+    {
+      "id": "CVTRA03Y",
+      "path": "cpy/CVTRA03Y.cpy",
+      "record_length": 60
+    },
+    {
+      "id": "CVTRA04Y",
+      "path": "cpy/CVTRA04Y.cpy",
+      "record_length": 60
+    },
+    {
+      "id": "CVTRA05Y",
+      "path": "cpy/CVTRA05Y.cpy",
+      "record_length": 350
+    },
+    {
+      "id": "CVTRA06Y",
+      "path": "cpy/CVTRA06Y.cpy",
+      "record_length": 350
+    },
+    {
+      "id": "CVTRA07Y",
+      "path": "cpy/CVTRA07Y.cpy",
+      "record_length": 812
+    },
+    {
+      "id": "UNUSED1Y",
+      "path": "cpy/UNUSED1Y.cpy",
+      "record_length": 80
+    }
+  ],
+  "unresolved": []
+}

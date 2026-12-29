@@ -1,5 +1,11 @@
+# Baseline: the same guardrails without the Skills, so the only differences are the Skills and the prompt.
+# CLAUDE.md stays loaded (by design).
 model: claude-sonnet-5-5
 use_skills: false
-use_hook: false
+use_hook: true
 max_turns: 80
-no_skill_prompt: "Translate the COBOL program {program} in third_party/carddemo/app/ to Python at migrated/{program}.py. Tests are in tests/golden/{program}/."
+no_skill_prompt: >-
+  Translate the COBOL program {program} in third_party/carddemo/app/cbl/ to Python at
+  migrated/{program_lower}.py. It must define main(dd_paths: dict[str, Path], params: dict) -> int,
+  where dd_paths maps each DD name to its file and the return value is the COBOL return code.
+  Golden-master tests are in tests/golden/{program}/; run pytest tests/test_golden.py -k {program}.

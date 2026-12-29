@@ -1,0 +1,7 @@
+# Model routing: cheap model maps the codebase, Sonnet migrates. Compare with
+# sonnet_map_sonnet_migrate (same pipeline, Sonnet for both) to see what cheaper mapping costs.
+model: claude-sonnet-5-5
+map_model: claude-haiku-5-5
+use_skills: true
+use_hook: true
+max_turns: 80
