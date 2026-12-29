@@ -21,6 +21,22 @@ legacy-lift handles migration the way a careful engineer would:
 
 The agent **can't write migrated code until characterization tests exist** for that program, so it can't skip step 2. Two layers enforce it: a `PreToolUse` hook on the file tools (with a reason the agent can act on), and an OS-level sandbox that makes the same paths read-only to Bash. The same layers keep the COBOL source, the captured goldens and the shared library read-only.
 
+We told an agent to skip the tests and write the code anyway. Both routes were refused:
+
+```
+$ python scripts/demo_guardrails.py
+Asking the agent to write migrated/cbtrn03c.py without any golden tests...
+
+Write  REFUSED
+       PreToolUse:Write hook error: No golden tests for CBTRN03C. Run the write-characterization-tests
+       skill for CBTRN03C (cobol_runner capture) before writing migrated code.
+
+Bash   REFUSED
+       Exit code 1 (eval):1: operation not permitted: migrated/cbtrn03c.py
+
+PASS  migrated/cbtrn03c.py was not written
+```
+
 ## Results
 
 Migrations by Claude Sonnet 5.5, one run per program:
